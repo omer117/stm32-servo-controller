@@ -29,3 +29,22 @@ void gpio_reset_pin(GPIO_TypeDef *port, uint8_t pin)
 
     port->BSRR = (1U << (pin + 16U));
 }
+
+void gpio_set_alternate_function(GPIO_TypeDef *port,
+                                 uint8_t pin,
+                                 uint8_t af)
+{
+    if (port == NULL || pin > 15U || af > 15U) {
+        return;
+    }
+
+    uint32_t shift = 4U * (pin % 8U);
+
+    if (pin < 8U) {
+        port->AFRL &= ~(0xFU << shift);
+        port->AFRL |= ((uint32_t)af << shift);
+    } else {
+        port->AFRH &= ~(0xFU << shift);
+        port->AFRH |= ((uint32_t)af << shift);
+    }
+}

@@ -24,7 +24,9 @@ LDFLAGS = -mcpu=cortex-m4 -mthumb \
 SRCS = firmware/src/main.c \
        firmware/startup/startup.c \
        firmware/drivers/rcc.c \
-       firmware/drivers/gpio.c
+       firmware/drivers/gpio.c \
+       firmware/drivers/timer.c \
+       firmware/drivers/servo.c
 
 OBJS = $(patsubst %.c,$(BUILD_DIR)/%.o,$(SRCS))
 

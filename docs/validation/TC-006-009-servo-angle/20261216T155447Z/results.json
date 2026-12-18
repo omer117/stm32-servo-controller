@@ -1,0 +1,666 @@
+{
+  "title": "TC-006 to TC-009: servo_set_angle() hardware validation (automated)",
+  "timestamp_utc": "20261216T155447Z",
+  "environment": {
+    "git_rev": "feccbaf",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "5bcf0d915c2d9e5dbc015d2207fa1dd5b4bdba32cf11d0a1feb17df0a48b28e4",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw (Saleae Logic clone), D0 = PA6, common GND",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "flash identical to ELF (2 sections compared by gdb compare-sections)"
+  },
+  "config": {
+    "samplerate": 4000000,
+    "duration_s": 0.15,
+    "settle_s": 0.1,
+    "n_samples": 600000,
+    "backend": "fx2lafw",
+    "analysis_only": false
+  },
+  "preflight": {
+    "image_check": "flash identical to ELF (2 sections compared by gdb compare-sections)",
+    "image_ok": true,
+    "regs": {
+      "CR1": 129,
+      "CCER": 1,
+      "PSC": 15,
+      "ARR": 19999,
+      "CCR1": 2000
+    },
+    "gdb_output": "main () at firmware/src/main.c:35\n35\t    while (1) {\nSection .isr_vector, range 0x8000000 -- 0x80001c4: matched.\nSection .text, range 0x80001c4 -- 0x8000518: matched.\n@@CR1=129\n@@CCER=1\n@@PSC=15\n@@ARR=19999\n@@CCR1=2000\n@@servo_fn=134218988\n[Inferior 1 (Remote target) detached]\n"
+  },
+  "tests": [
+    {
+      "id": "TC-006",
+      "angle": 135,
+      "expected": {
+        "ccr1": 1750,
+        "high_us": 1750.0,
+        "freq_hz": 50.0,
+        "duty_pct": 8.75
+      },
+      "checks": [
+        {
+          "name": "CCR1 register after servo_set_angle",
+          "expected": 1750.0,
+          "actual": 1750.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "TIM3->CCR1 @0x40000434",
+          "error": 0.0
+        },
+        {
+          "name": "PSC",
+          "expected": 15.0,
+          "actual": 15.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "ARR",
+          "expected": 19999.0,
+          "actual": 19999.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CR1.CEN (counter enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CCER.CC1E (output enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        }
+      ],
+      "files": [
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-006_angle135_gdb.log"
+      ],
+      "verdict": "NOT RUN",
+      "gdb": {
+        "CCR1_before": 2000,
+        "CCR1_after": 1750,
+        "PSC": 15,
+        "ARR": 19999,
+        "CR1": 129,
+        "CCER": 1
+      },
+      "reason": "capture failed: short acquisition: 294912/600000 samples, 8 failed transfers"
+    },
+    {
+      "id": "TC-007",
+      "angle": 0,
+      "expected": {
+        "ccr1": 1000,
+        "high_us": 1000.0,
+        "freq_hz": 50.0,
+        "duty_pct": 5.0
+      },
+      "checks": [
+        {
+          "name": "CCR1 register after servo_set_angle",
+          "expected": 1000.0,
+          "actual": 1000.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "TIM3->CCR1 @0x40000434",
+          "error": 0.0
+        },
+        {
+          "name": "PSC",
+          "expected": 15.0,
+          "actual": 15.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "ARR",
+          "expected": 19999.0,
+          "actual": 19999.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CR1.CEN (counter enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CCER.CC1E (output enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "complete cycles",
+          "expected": 4.0,
+          "actual": 6.0,
+          "tolerance": 0.0,
+          "unit": "cycles",
+          "passed": true,
+          "note": "(expected >= value)",
+          "error": 2.0
+        },
+        {
+          "name": "period spread (integrity)",
+          "expected": 0.0,
+          "actual": 0.031144886009717203,
+          "tolerance": 0.2,
+          "unit": "%",
+          "passed": true,
+          "note": "cycle-to-cycle (max-min)/mean; large values suggest a lost USB chunk",
+          "error": 0.031144886009717203
+        },
+        {
+          "name": "frequency",
+          "expected": 50.0,
+          "actual": 49.83181761554753,
+          "tolerance": 0.755625,
+          "unit": "Hz",
+          "passed": true,
+          "note": "",
+          "error": -0.16818238445247147
+        },
+        {
+          "name": "pulse width",
+          "expected": 1000.0,
+          "actual": 1003.4166666666666,
+          "tolerance": 15.6,
+          "unit": "us",
+          "passed": true,
+          "note": "",
+          "error": 3.4166666666666288
+        },
+        {
+          "name": "duty cycle",
+          "expected": 5.0,
+          "actual": 5.000207632573398,
+          "tolerance": 0.0025,
+          "unit": "%",
+          "passed": true,
+          "note": "",
+          "error": 0.00020763257339773133
+        }
+      ],
+      "files": [
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-007_angle0_gdb.log",
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-007_angle0.sr",
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-007_angle0.png"
+      ],
+      "verdict": "PASS",
+      "gdb": {
+        "CCR1_before": 1750,
+        "CCR1_after": 1000,
+        "PSC": 15,
+        "ARR": 19999,
+        "CR1": 129,
+        "CCER": 1
+      },
+      "analyzer_meta": {
+        "driver": "fx2lafw-native",
+        "fw_version": "1.4",
+        "flags": 64,
+        "delay": 11,
+        "failed_transfers": 0
+      },
+      "measurement": {
+        "channel": 0,
+        "samplerate": 4000000.0,
+        "n_samples": 600000,
+        "n_cycles": 6,
+        "state": "toggling",
+        "freq_hz": 49.83181761554753,
+        "period_us": 20067.5,
+        "period_min_us": 20063.25,
+        "period_max_us": 20069.5,
+        "high_us": 1003.4166666666666,
+        "high_min_us": 1003.0,
+        "high_max_us": 1003.7500000000001,
+        "low_us": 19064.083333333332,
+        "duty_pct": 5.000207632573398,
+        "rising_edges": [
+          56891,
+          137166,
+          217419,
+          297697,
+          377967,
+          458238,
+          538511
+        ],
+        "falling_edges": [
+          60904,
+          141180,
+          221433,
+          301711,
+          381979,
+          462253,
+          542523
+        ]
+      },
+      "tolerance": {
+        "ts_us": 0.25,
+        "clock_pct": 1.51,
+        "freq_hz": 0.755625,
+        "pulse_us": 15.6,
+        "duty_pp": 0.0025,
+        "period_spread_pct": 0.2,
+        "formulas": {
+          "freq_hz": "f_exp * (clock_pct/100 + Ts/T_exp)",
+          "pulse_us": "t_high_exp * clock_pct/100 + 2*Ts",
+          "duty_pp": "100 * 2*Ts / T_exp   (clock error cancels in a ratio)",
+          "period_spread_pct": "capture-integrity sanity limit (max-min period)/mean"
+        }
+      }
+    },
+    {
+      "id": "TC-008",
+      "angle": 180,
+      "expected": {
+        "ccr1": 2000,
+        "high_us": 2000.0,
+        "freq_hz": 50.0,
+        "duty_pct": 10.0
+      },
+      "checks": [
+        {
+          "name": "CCR1 register after servo_set_angle",
+          "expected": 2000.0,
+          "actual": 2000.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "TIM3->CCR1 @0x40000434",
+          "error": 0.0
+        },
+        {
+          "name": "PSC",
+          "expected": 15.0,
+          "actual": 15.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "ARR",
+          "expected": 19999.0,
+          "actual": 19999.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CR1.CEN (counter enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CCER.CC1E (output enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "complete cycles",
+          "expected": 4.0,
+          "actual": 6.0,
+          "tolerance": 0.0,
+          "unit": "cycles",
+          "passed": true,
+          "note": "(expected >= value)",
+          "error": 2.0
+        },
+        {
+          "name": "period spread (integrity)",
+          "expected": 0.0,
+          "actual": 0.03616576390823042,
+          "tolerance": 0.2,
+          "unit": "%",
+          "passed": true,
+          "note": "cycle-to-cycle (max-min)/mean; large values suggest a lost USB chunk",
+          "error": 0.03616576390823042
+        },
+        {
+          "name": "frequency",
+          "expected": 50.0,
+          "actual": 49.88381228721437,
+          "tolerance": 0.755625,
+          "unit": "Hz",
+          "passed": true,
+          "note": "",
+          "error": -0.11618771278563145
+        },
+        {
+          "name": "pulse width",
+          "expected": 2000.0,
+          "actual": 2004.8333333333333,
+          "tolerance": 30.7,
+          "unit": "us",
+          "passed": true,
+          "note": "",
+          "error": 4.8333333333332575
+        },
+        {
+          "name": "duty cycle",
+          "expected": 10.0,
+          "actual": 10.000872966715026,
+          "tolerance": 0.0025,
+          "unit": "%",
+          "passed": true,
+          "note": "",
+          "error": 0.0008729667150255693
+        }
+      ],
+      "files": [
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-008_angle180_gdb.log",
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-008_angle180.sr",
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-008_angle180.png"
+      ],
+      "verdict": "PASS",
+      "gdb": {
+        "CCR1_before": 1000,
+        "CCR1_after": 2000,
+        "PSC": 15,
+        "ARR": 19999,
+        "CR1": 129,
+        "CCER": 1
+      },
+      "analyzer_meta": {
+        "driver": "fx2lafw-native",
+        "fw_version": "1.4",
+        "flags": 64,
+        "delay": 11,
+        "failed_transfers": 0
+      },
+      "measurement": {
+        "channel": 0,
+        "samplerate": 4000000.0,
+        "n_samples": 600000,
+        "n_cycles": 6,
+        "state": "toggling",
+        "freq_hz": 49.88381228721437,
+        "period_us": 20046.583333333332,
+        "period_min_us": 20042.0,
+        "period_max_us": 20049.25,
+        "high_us": 2004.8333333333333,
+        "high_min_us": 2003.75,
+        "high_max_us": 2005.5,
+        "low_us": 18041.75,
+        "duty_pct": 10.000872966715026,
+        "rising_edges": [
+          56214,
+          136382,
+          216558,
+          296754,
+          376951,
+          457146,
+          537332
+        ],
+        "falling_edges": [
+          64233,
+          144397,
+          224579,
+          304772,
+          384973,
+          465167,
+          545352
+        ]
+      },
+      "tolerance": {
+        "ts_us": 0.25,
+        "clock_pct": 1.51,
+        "freq_hz": 0.755625,
+        "pulse_us": 30.7,
+        "duty_pp": 0.0025,
+        "period_spread_pct": 0.2,
+        "formulas": {
+          "freq_hz": "f_exp * (clock_pct/100 + Ts/T_exp)",
+          "pulse_us": "t_high_exp * clock_pct/100 + 2*Ts",
+          "duty_pp": "100 * 2*Ts / T_exp   (clock error cancels in a ratio)",
+          "period_spread_pct": "capture-integrity sanity limit (max-min period)/mean"
+        }
+      }
+    },
+    {
+      "id": "TC-009",
+      "angle": 200,
+      "expected": {
+        "ccr1": 2000,
+        "high_us": 2000.0,
+        "freq_hz": 50.0,
+        "duty_pct": 10.0
+      },
+      "checks": [
+        {
+          "name": "CCR1 register after servo_set_angle",
+          "expected": 2000.0,
+          "actual": 2000.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "TIM3->CCR1 @0x40000434",
+          "error": 0.0
+        },
+        {
+          "name": "PSC",
+          "expected": 15.0,
+          "actual": 15.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "ARR",
+          "expected": 19999.0,
+          "actual": 19999.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CR1.CEN (counter enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CCER.CC1E (output enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "complete cycles",
+          "expected": 4.0,
+          "actual": 7.0,
+          "tolerance": 0.0,
+          "unit": "cycles",
+          "passed": true,
+          "note": "(expected >= value)",
+          "error": 3.0
+        },
+        {
+          "name": "period spread (integrity)",
+          "expected": 0.0,
+          "actual": 0.06235424694775961,
+          "tolerance": 0.2,
+          "unit": "%",
+          "passed": true,
+          "note": "cycle-to-cycle (max-min)/mean; large values suggest a lost USB chunk",
+          "error": 0.06235424694775961
+        },
+        {
+          "name": "frequency",
+          "expected": 50.0,
+          "actual": 49.88339755820769,
+          "tolerance": 0.755625,
+          "unit": "Hz",
+          "passed": true,
+          "note": "",
+          "error": -0.11660244179230972
+        },
+        {
+          "name": "pulse width",
+          "expected": 2000.0,
+          "actual": 2004.8214285714287,
+          "tolerance": 30.7,
+          "unit": "us",
+          "passed": true,
+          "note": "",
+          "error": 4.821428571428669
+        },
+        {
+          "name": "duty cycle",
+          "expected": 10.0,
+          "actual": 10.000730435464245,
+          "tolerance": 0.0025,
+          "unit": "%",
+          "passed": true,
+          "note": "",
+          "error": 0.000730435464245005
+        }
+      ],
+      "files": [
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-009_angle200_gdb.log",
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-009_angle200.sr",
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\TC-006-009-servo-angle\\20261216T155447Z\\TC-009_angle200.png"
+      ],
+      "verdict": "PASS",
+      "gdb": {
+        "CCR1_before": 2000,
+        "CCR1_after": 2000,
+        "PSC": 15,
+        "ARR": 19999,
+        "CR1": 129,
+        "CCER": 1
+      },
+      "analyzer_meta": {
+        "driver": "fx2lafw-native",
+        "fw_version": "1.4",
+        "flags": 64,
+        "delay": 11,
+        "failed_transfers": 0
+      },
+      "measurement": {
+        "channel": 0,
+        "samplerate": 4000000.0,
+        "n_samples": 600000,
+        "n_cycles": 7,
+        "state": "toggling",
+        "freq_hz": 49.88339755820769,
+        "period_us": 20046.75,
+        "period_min_us": 20041.75,
+        "period_max_us": 20054.25,
+        "high_us": 2004.8214285714287,
+        "high_min_us": 2004.25,
+        "high_max_us": 2005.7500000000002,
+        "low_us": 18041.928571428572,
+        "duty_pct": 10.000730435464245,
+        "rising_edges": [
+          1601,
+          81818,
+          162001,
+          242189,
+          322356,
+          402526,
+          482723,
+          562910
+        ],
+        "falling_edges": [
+          9624,
+          89836,
+          170020,
+          250206,
+          330374,
+          410548,
+          490741,
+          570932
+        ]
+      },
+      "tolerance": {
+        "ts_us": 0.25,
+        "clock_pct": 1.51,
+        "freq_hz": 0.755625,
+        "pulse_us": 30.7,
+        "duty_pp": 0.0025,
+        "period_spread_pct": 0.2,
+        "formulas": {
+          "freq_hz": "f_exp * (clock_pct/100 + Ts/T_exp)",
+          "pulse_us": "t_high_exp * clock_pct/100 + 2*Ts",
+          "duty_pp": "100 * 2*Ts / T_exp   (clock error cancels in a ratio)",
+          "period_spread_pct": "capture-integrity sanity limit (max-min period)/mean"
+        }
+      }
+    }
+  ],
+  "tolerance": {
+    "ts_us": 0.25,
+    "clock_pct": 1.51,
+    "model": {
+      "hsi_pct": 1.0,
+      "margin_pct": 0.5,
+      "analyzer_ppm": 100.0
+    }
+  },
+  "verdict": "NOT RUN"
+}
