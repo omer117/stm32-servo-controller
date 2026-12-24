@@ -2,7 +2,7 @@
 
 Reusable for the future UART protocol tests: capture the TX line with the logic
 analyzer and compare decoded bytes with what the firmware was supposed to send.
-Validated on synthetic signals only (see tests/tools/test_hwtest_lib.py); it has not
+Validated on synthetic signals only (see tests/unit/test_hwtest_lib.py); it has not
 been exercised against real STM32 USART output yet.
 """
 from __future__ import annotations

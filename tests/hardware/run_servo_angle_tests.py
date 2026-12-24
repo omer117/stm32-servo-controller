@@ -8,7 +8,7 @@ frequency / pulse width / duty over several complete PWM cycles.
 Usage (from the project root, UCRT64 tools on PATH or in C:\\msys64\\ucrt64\\bin):
     python tests/hardware/run_servo_angle_tests.py
     python tests/hardware/run_servo_angle_tests.py --only TC-007,TC-008 --start-openocd
-    python tests/hardware/run_servo_angle_tests.py --analyze-only docs/validation/TC-006-009-servo-angle/<run>
+    python tests/hardware/run_servo_angle_tests.py --analyze-only docs/validation/evidence/servo/TC-006-009-servo-angle/<run>
 
 Exit code: 0 all PASS, 1 any FAIL, 2 something could not run (never reported as PASS).
 """
@@ -35,7 +35,7 @@ TIM3 = 0x40000400
 REGS = {"CR1": 0x00, "CCER": 0x20, "PSC": 0x28, "ARR": 0x2C, "CCR1": 0x34}
 EXPECTED_PSC, EXPECTED_ARR = 15, 19999            # 16 MHz / 16 = 1 MHz tick, 20 ms period
 PWM_FREQ_HZ = 50.0
-OUT_ROOT = ROOT / "docs" / "validation" / "TC-006-009-servo-angle"
+OUT_ROOT = ROOT / "docs" / "validation" / "evidence" / "servo" / "TC-006-009-servo-angle"
 
 # Test ID, angle, expected CCR1 (== expected pulse in us at 1 MHz tick)
 CASES = [
@@ -43,6 +43,8 @@ CASES = [
     ("TC-007", 0, 1000),
     ("TC-008", 180, 2000),
     ("TC-009", 200, 2000),      # out of range -> clamped
+    ("TC-010", 63, 1350),
+
 ]
 
 
