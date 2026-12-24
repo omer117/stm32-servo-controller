@@ -29,8 +29,10 @@ SRCS = firmware/src/main.c \
        firmware/drivers/servo.c \
        firmware/drivers/uart.c \
        firmware/drivers/nvic.c \
-       firmware/drivers/exti.c
+       firmware/drivers/exti.c \ 
+       firmware/src/ring_buffer.c
 
+       
 
 OBJS = $(patsubst %.c,$(BUILD_DIR)/%.o,$(SRCS))
 

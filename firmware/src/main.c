@@ -82,3 +82,17 @@ void EXTI15_10_IRQHandler(void) {
         GPIOA->BSRR = (1U << LED_PIN);
     }
 }
+
+
+
+
+
+bool ring_buffer_is_empty(const RingBuffer *rb)
+{
+    return rb->head == rb->tail
+}
+
+bool ring_buffer_is_full(const RingBuffer *rb)
+{
+    return (rb->tail)%((rb->head)+1);
+}
