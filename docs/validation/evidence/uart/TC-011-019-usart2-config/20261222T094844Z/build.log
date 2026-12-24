@@ -1,0 +1,19 @@
+mkdir -p build/firmware/src/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/src/main.c -o build/firmware/src/main.o
+mkdir -p build/firmware/startup/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/startup/startup.c -o build/firmware/startup/startup.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/rcc.c -o build/firmware/drivers/rcc.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/gpio.c -o build/firmware/drivers/gpio.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/timer.c -o build/firmware/drivers/timer.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/servo.c -o build/firmware/drivers/servo.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/uart.c -o build/firmware/drivers/uart.o
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -T firmware/startup/STM32F446RE.ld -nostdlib -Wl,--gc-sections  build/firmware/src/main.o build/firmware/startup/startup.o build/firmware/drivers/rcc.o build/firmware/drivers/gpio.o build/firmware/drivers/timer.o build/firmware/drivers/servo.o build/firmware/drivers/uart.o -o build/firmware.elf
+arm-none-eabi-objcopy -O binary build/firmware.elf build/firmware.bin
+arm-none-eabi-size build/firmware.elf
+   text	   data	    bss	    dec	    hex	filename
+   1482	      0	      0	   1482	    5ca	build/firmware.elf
