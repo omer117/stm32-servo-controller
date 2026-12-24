@@ -1,0 +1,121 @@
+{
+  "title": "TC-006 to TC-009: servo_set_angle() hardware validation (automated)",
+  "timestamp_utc": "20261221T130608Z",
+  "environment": {
+    "git_rev": "2574c2c",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "5bcf0d915c2d9e5dbc015d2207fa1dd5b4bdba32cf11d0a1feb17df0a48b28e4",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw (Saleae Logic clone), D0 = PA6, common GND",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "flash identical to ELF (2 sections compared by gdb compare-sections)"
+  },
+  "config": {
+    "samplerate": 4000000,
+    "duration_s": 0.15,
+    "settle_s": 0.1,
+    "n_samples": 600000,
+    "backend": "fx2lafw",
+    "analysis_only": false
+  },
+  "preflight": {
+    "image_check": "flash identical to ELF (2 sections compared by gdb compare-sections)",
+    "image_ok": true,
+    "regs": {
+      "CR1": 129,
+      "CCER": 1,
+      "PSC": 15,
+      "ARR": 19999,
+      "CCR1": 1750
+    },
+    "gdb_output": "main () at firmware/src/main.c:35\n35\t    while (1) {\nSection .isr_vector, range 0x8000000 -- 0x80001c4: matched.\nSection .text, range 0x80001c4 -- 0x8000518: matched.\n@@CR1=129\n@@CCER=1\n@@PSC=15\n@@ARR=19999\n@@CCR1=1750\n@@servo_fn=134218988\n[Inferior 1 (Remote target) detached]\n"
+  },
+  "tests": [
+    {
+      "id": "TC-010",
+      "angle": 63,
+      "expected": {
+        "ccr1": 1350,
+        "high_us": 1350.0,
+        "freq_hz": 50.0,
+        "duty_pct": 6.75
+      },
+      "checks": [
+        {
+          "name": "CCR1 register after servo_set_angle",
+          "expected": 1350.0,
+          "actual": 1350.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "TIM3->CCR1 @0x40000434",
+          "error": 0.0
+        },
+        {
+          "name": "PSC",
+          "expected": 15.0,
+          "actual": 15.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "ARR",
+          "expected": 19999.0,
+          "actual": 19999.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CR1.CEN (counter enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        },
+        {
+          "name": "CCER.CC1E (output enabled)",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.0,
+          "unit": "",
+          "passed": true,
+          "note": "",
+          "error": 0.0
+        }
+      ],
+      "files": [
+        "C:\\Users\\Omer Asraf\\Documents\\work stuff\\projects\\STM32-Bare-Metal-Servo-Controller\\stm32-servo-controller\\docs\\validation\\evidence\\servo\\TC-006-009-servo-angle\\20261221T130608Z\\TC-010_angle63_gdb.log"
+      ],
+      "verdict": "NOT RUN",
+      "gdb": {
+        "CCR1_before": 1750,
+        "CCR1_after": 1350,
+        "PSC": 15,
+        "ARR": 19999,
+        "CR1": 129,
+        "CCER": 1
+      },
+      "reason": "capture failed: fx2lafw version query failed (rc=-7); is the fx2lafw firmware loaded?"
+    }
+  ],
+  "tolerance": {
+    "ts_us": 0.25,
+    "clock_pct": 1.51,
+    "model": {
+      "hsi_pct": 1.0,
+      "margin_pct": 0.5,
+      "analyzer_ppm": 100.0
+    }
+  },
+  "verdict": "NOT RUN"
+}

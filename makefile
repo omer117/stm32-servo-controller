@@ -20,13 +20,17 @@ LDFLAGS = -mcpu=cortex-m4 -mthumb \
        -T $(LDSCRIPT) \
        -nostdlib \
        -Wl,--gc-sections 
-
+       
 SRCS = firmware/src/main.c \
        firmware/startup/startup.c \
        firmware/drivers/rcc.c \
        firmware/drivers/gpio.c \
        firmware/drivers/timer.c \
-       firmware/drivers/servo.c
+       firmware/drivers/servo.c \
+       firmware/drivers/uart.c \
+       firmware/drivers/nvic.c \
+       firmware/drivers/exti.c
+
 
 OBJS = $(patsubst %.c,$(BUILD_DIR)/%.o,$(SRCS))
 

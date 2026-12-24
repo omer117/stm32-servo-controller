@@ -2,7 +2,7 @@
 
 > Register-level firmware, custom binary communication protocol, and automated hardware validation.
 
-**Project Status:** In Development
+**Project Status:** In Development (stages 1-5 done: GPIO, PWM/servo, UART and interrupts; next: ring buffer)
 
 ## Project Overview
 
@@ -73,10 +73,10 @@ SG90 Servo
 ## Development Roadmap
 
 - [x] Repository initialization
-- [ ] Hardware setup and GPIO
-- [ ] Timer and PWM implementation
-- [ ] UART communication
-- [ ] Interrupt-driven reception
+- [x] Hardware setup and GPIO
+- [x] Timer and PWM implementation
+- [x] UART communication (USART2 polling, 115200 8N1)
+- [x] Interrupt-driven reception (NVIC, USART2 ISR, EXTI13 button experiment, error handling)
 - [ ] Binary protocol implementation
 - [ ] Firmware integration
 - [ ] Automated testing

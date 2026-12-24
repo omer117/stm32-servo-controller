@@ -1,0 +1,116 @@
+{
+  "timestamp_utc": "20261222T094844Z",
+  "verdict": "PASS",
+  "environment": {
+    "git_rev": "2574c2c",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "266f9cd3ed476ea9cdf4c0bb7d0b757b568fc44e348a198239a61d045512c57a",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "not used",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "not run"
+  },
+  "tests": [
+    {
+      "id": "TC-011",
+      "name": "USART2 clock enabled (RCC_APB1ENR bit 17)",
+      "address": "0x40023840",
+      "mask": "0x00020000",
+      "expected": "0x00020000",
+      "raw": "0x00020002",
+      "actual": "0x00020000",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-012",
+      "name": "PA2 mode = alternate function",
+      "address": "0x40020000",
+      "mask": "0x00000030",
+      "expected": "0x00000020",
+      "raw": "0xA80020A0",
+      "actual": "0x00000020",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-013",
+      "name": "PA2 alternate function = AF7",
+      "address": "0x40020020",
+      "mask": "0x00000F00",
+      "expected": "0x00000700",
+      "raw": "0x02007700",
+      "actual": "0x00000700",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-014",
+      "name": "PA3 mode = alternate function",
+      "address": "0x40020000",
+      "mask": "0x000000C0",
+      "expected": "0x00000080",
+      "raw": "0xA80020A0",
+      "actual": "0x00000080",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-015",
+      "name": "PA3 alternate function = AF7",
+      "address": "0x40020020",
+      "mask": "0x0000F000",
+      "expected": "0x00007000",
+      "raw": "0x02007700",
+      "actual": "0x00007000",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-016",
+      "name": "USART2_BRR (115200 baud at 16 MHz)",
+      "address": "0x40004408",
+      "mask": "0xFFFFFFFF",
+      "expected": "0x0000008B",
+      "raw": "0x0000008B",
+      "actual": "0x0000008B",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-017",
+      "name": "USART2_CR1 (8 data bits, no parity, TX+RX on)",
+      "address": "0x4000440C",
+      "mask": "0xFFFFFFFF",
+      "expected": "0x0000200C",
+      "raw": "0x0000200C",
+      "actual": "0x0000200C",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-018",
+      "name": "USART2_CR2 (1 stop bit)",
+      "address": "0x40004410",
+      "mask": "0xFFFFFFFF",
+      "expected": "0x00000000",
+      "raw": "0x00000000",
+      "actual": "0x00000000",
+      "verdict": "PASS",
+      "reason": ""
+    },
+    {
+      "id": "TC-019",
+      "name": "USART2_CR3 (no DMA, no flow control)",
+      "address": "0x40004414",
+      "mask": "0xFFFFFFFF",
+      "expected": "0x00000000",
+      "raw": "0x00000000",
+      "actual": "0x00000000",
+      "verdict": "PASS",
+      "reason": ""
+    }
+  ],
+  "notes": []
+}

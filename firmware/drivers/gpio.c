@@ -1,7 +1,6 @@
 #include "gpio.h"
 
-void gpio_set_mode(GPIO_TypeDef *port, uint8_t pin, GPIO_Mode mode)
-{
+void gpio_set_mode(GPIO_TypeDef *port, uint8_t pin, GPIO_Mode mode) {
     if (port == NULL || pin > 15U || (uint32_t)mode > 3U) {
         return;
     }
@@ -12,8 +11,7 @@ void gpio_set_mode(GPIO_TypeDef *port, uint8_t pin, GPIO_Mode mode)
     port->MODER |= ((uint32_t)mode << shift);
 }
 
-void gpio_set_pin(GPIO_TypeDef *port, uint8_t pin)
-{
+void gpio_set_pin(GPIO_TypeDef *port, uint8_t pin) {
     if (port == NULL || pin > 15U) {
         return;
     }
@@ -21,8 +19,7 @@ void gpio_set_pin(GPIO_TypeDef *port, uint8_t pin)
     port->BSRR = (1U << pin);
 }
 
-void gpio_reset_pin(GPIO_TypeDef *port, uint8_t pin)
-{
+void gpio_reset_pin(GPIO_TypeDef *port, uint8_t pin) {
     if (port == NULL || pin > 15U) {
         return;
     }
@@ -30,10 +27,7 @@ void gpio_reset_pin(GPIO_TypeDef *port, uint8_t pin)
     port->BSRR = (1U << (pin + 16U));
 }
 
-void gpio_set_alternate_function(GPIO_TypeDef *port,
-                                 uint8_t pin,
-                                 uint8_t af)
-{
+void gpio_set_alternate_function(GPIO_TypeDef *port, uint8_t pin, uint8_t af) {
     if (port == NULL || pin > 15U || af > 15U) {
         return;
     }
