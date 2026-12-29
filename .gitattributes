@@ -1,0 +1,8 @@
+# Text files are stored and checked out with LF.
+* text=auto eol=lf
+
+# Test evidence is kept byte for byte, as the tools wrote it.
+docs/validation/evidence/** -text
+
+*.png binary
+*.sr  binary
