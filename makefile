@@ -29,8 +29,12 @@ SRCS = firmware/src/main.c \
        firmware/drivers/servo.c \
        firmware/drivers/uart.c \
        firmware/drivers/nvic.c \
-       firmware/drivers/exti.c \ 
-       firmware/src/ring_buffer.c
+       firmware/drivers/exti.c \
+       firmware/drivers/ring_buffer.c \
+       firmware/drivers/crc16.c \
+       firmware/drivers/parser.c \
+       firmware/drivers/protocol.c \
+       firmware/drivers/dispatcher.c
 
        
 
@@ -52,4 +56,51 @@ all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).bin
 clean:
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all clean
+# ---------------------------------------------------------------------------
+# Host unit tests (Unity). Separate from the firmware build: native gcc,
+# own build dir, no STM32 required. Run with `make test`.
+#
+# Add a test: create tests/unit/test_<name>.c, then add <name> to UNIT_TESTS
+# and set UNIT_SRCS_<name> to the real project sources it exercises.
+# ---------------------------------------------------------------------------
+HOST_CC    ?= gcc
+UNIT_DIR    = tests/unit
+UNIT_BUILD  = $(BUILD_DIR)/unit
+UNITY_DIR   = third_party/unity/src
+# UNITY_EXCLUDE_SETJMP_H: Unity's longjmp-based abort crashes silently (exit 127) on
+# MSYS2 UCRT64 gcc; without it a failed assert simply returns from the test function.
+UNIT_CFLAGS = -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I $(UNITY_DIR) -I firmware/include
+
+UNIT_TESTS = ring_buffer crc16 parser protocol dispatcher
+
+UNIT_SRCS_ring_buffer = firmware/drivers/ring_buffer.c
+UNIT_SRCS_crc16       = firmware/drivers/crc16.c
+UNIT_SRCS_parser      = firmware/drivers/parser.c firmware/drivers/crc16.c
+UNIT_SRCS_protocol    = firmware/drivers/protocol.c firmware/drivers/crc16.c
+UNIT_SRCS_dispatcher  = firmware/drivers/dispatcher.c
+
+$(UNIT_BUILD)/test_%.exe: $(UNIT_DIR)/test_%.c $(UNITY_DIR)/unity.c
+	mkdir -p $(UNIT_BUILD)
+	$(HOST_CC) $(UNIT_CFLAGS) $< $(UNITY_DIR)/unity.c $(UNIT_SRCS_$*) -o $@
+
+run-test-%: $(UNIT_BUILD)/test_%.exe
+	./$<
+
+# Host software integration test: ring buffer -> parser -> dispatcher -> serializer.
+# Run alone with `make test-integration`; `make test` includes it.
+INTEGRATION_BUILD = $(BUILD_DIR)/integration
+INTEGRATION_EXE   = $(INTEGRATION_BUILD)/test_protocol_path.exe
+INTEGRATION_SRCS  = firmware/drivers/ring_buffer.c firmware/drivers/crc16.c \
+                    firmware/drivers/parser.c firmware/drivers/protocol.c \
+                    firmware/drivers/dispatcher.c
+
+$(INTEGRATION_EXE): tests/integration/test_protocol_path.c $(INTEGRATION_SRCS) $(UNITY_DIR)/unity.c
+	mkdir -p $(INTEGRATION_BUILD)
+	$(HOST_CC) $(UNIT_CFLAGS) $^ -o $@
+
+test-integration: $(INTEGRATION_EXE)
+	./$<
+
+test: $(addprefix run-test-,$(UNIT_TESTS)) test-integration
+
+.PHONY: all clean test test-integration
