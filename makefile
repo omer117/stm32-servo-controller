@@ -22,6 +22,9 @@ LDFLAGS = -mcpu=cortex-m4 -mthumb \
        -Wl,--gc-sections 
        
 SRCS = firmware/src/main.c \
+       firmware/src/app.c \
+       firmware/drivers/systick.c \
+       firmware/drivers/critical.c \
        firmware/startup/startup.c \
        firmware/drivers/rcc.c \
        firmware/drivers/gpio.c \
@@ -71,13 +74,17 @@ UNITY_DIR   = third_party/unity/src
 # MSYS2 UCRT64 gcc; without it a failed assert simply returns from the test function.
 UNIT_CFLAGS = -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I $(UNITY_DIR) -I firmware/include
 
-UNIT_TESTS = ring_buffer crc16 parser protocol dispatcher
+UNIT_TESTS = ring_buffer crc16 parser protocol dispatcher systick uart servo
 
 UNIT_SRCS_ring_buffer = firmware/drivers/ring_buffer.c
 UNIT_SRCS_crc16       = firmware/drivers/crc16.c
 UNIT_SRCS_parser      = firmware/drivers/parser.c firmware/drivers/crc16.c
 UNIT_SRCS_protocol    = firmware/drivers/protocol.c firmware/drivers/crc16.c
 UNIT_SRCS_dispatcher  = firmware/drivers/dispatcher.c
+UNIT_SRCS_systick     = firmware/drivers/systick.c
+UNIT_SRCS_uart        = firmware/drivers/uart.c firmware/drivers/ring_buffer.c \
+                        firmware/drivers/systick.c
+UNIT_SRCS_servo       = firmware/drivers/servo.c firmware/drivers/timer.c
 
 $(UNIT_BUILD)/test_%.exe: $(UNIT_DIR)/test_%.c $(UNITY_DIR)/unity.c
 	mkdir -p $(UNIT_BUILD)
@@ -98,8 +105,18 @@ $(INTEGRATION_EXE): tests/integration/test_protocol_path.c $(INTEGRATION_SRCS) $
 	mkdir -p $(INTEGRATION_BUILD)
 	$(HOST_CC) $(UNIT_CFLAGS) $^ -o $@
 
-test-integration: $(INTEGRATION_EXE)
-	./$<
+# The application layer with the real UART interrupt body.
+APP_EXE  = $(INTEGRATION_BUILD)/test_app.exe
+APP_SRCS = firmware/src/app.c firmware/drivers/uart.c firmware/drivers/systick.c \
+           $(INTEGRATION_SRCS)
+
+$(APP_EXE): tests/integration/test_app.c $(APP_SRCS) $(UNITY_DIR)/unity.c
+	mkdir -p $(INTEGRATION_BUILD)
+	$(HOST_CC) $(UNIT_CFLAGS) $^ -o $@
+
+test-integration: $(INTEGRATION_EXE) $(APP_EXE)
+	./$(INTEGRATION_EXE)
+	./$(APP_EXE)
 
 test: $(addprefix run-test-,$(UNIT_TESTS)) test-integration
 

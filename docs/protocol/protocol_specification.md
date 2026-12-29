@@ -1,14 +1,14 @@
 # Binary UART Protocol Specification v1.0
 
-STM32 Bare-Metal Servo Controller, Stage 6.
+STM32 Bare-Metal Servo Controller, Stages 6 and 7.
 
 | Item | Value |
 |---|---|
-| Specification version | 1.0 |
+| Specification version | 1.0 (REQ-PROTO-103..111 added for stage 7) |
 | Document status | Approved |
-| Implementation status | **Protocol core implemented and host-tested** (CRC, parser, dispatcher, serializer). Not connected to the UART or servo. See [section 11](#11-implementation-status). |
+| Implementation status | **Integrated with the UART, servo and time base; host-tested only.** Not run on the board. See [section 11](#11-implementation-status). |
 | Date | 2026-12-28 |
-| Last change | 2026-12-29: dispatcher and serializer implemented; added REQ-PROTO-100..102, TC-PROTO-028..031 and section 8.1 |
+| Last change | 2026-12-29: dispatcher and serializer implemented; added REQ-PROTO-100..102, TC-PROTO-028..031 and section 8.1. Stage 7: added section 5.2, REQ-PROTO-103..111, TC-PROTO-032..042; resolved the t34 item |
 
 "SHALL" marks a requirement. Text without a `REQ-PROTO` ID is explanation. Decisions and remaining open items are listed in [section 10](#10-decisions-open-items-and-assumptions). Anything still open is not part of the requirements.
 
@@ -22,7 +22,7 @@ STM32 Bare-Metal Servo Controller, Stage 6.
 | REQ-PROTO-004 | v1.0 SHALL NOT retransmit automatically. |
 | REQ-PROTO-005 | v1.0 SHALL NOT use sequence numbers. |
 | REQ-PROTO-006 | After a response timeout, the host SHALL perform a deliberate recovery step before it resumes sending requests. |
-| REQ-PROTO-007 | The device SHALL process valid packets even if the host does not follow Stop-and-Wait. Loss of information SHALL be handled by the recovery mechanism to be defined in task t34. |
+| REQ-PROTO-007 | The device SHALL process valid packets even if the host does not follow Stop-and-Wait. Loss of information SHALL be handled by the recovery mechanism of section 5.2. |
 
 A 38-byte frame takes about 3.3 ms at 115200 8N1 (10 bits per byte), so the timeout is far longer than the wire time of a request and its response.
 
@@ -234,6 +234,24 @@ flowchart TD
 | REQ-PROTO-101 | The dispatcher SHALL NOT report success when a required dependency (servo command or diagnostics) is missing: it produces no response and changes nothing. |
 | REQ-PROTO-102 | After initialization and after every processed request, `0 <= min <= requested angle <= max <= 180` SHALL hold. All values SHALL be validated before any of them is changed. Rejected values SHALL NOT be clamped. |
 
+### 5.2 Reception timing and data loss
+
+| ID | Requirement |
+|---|---|
+| REQ-PROTO-103 | Each received byte SHALL be stored with its reception time, taken in the RX interrupt from a 1 ms time base. The inter-byte timeout SHALL be judged on reception times, not processing times. |
+| REQ-PROTO-104 | All pending bytes SHALL be processed before an idle timeout is applied. "No byte pending" and the current time SHALL be sampled together with interrupts masked. |
+| REQ-PROTO-105 | Bytes received with PE, FE, NF or ORE SHALL NOT be queued. |
+| REQ-PROTO-106 | On a change of the dropped-byte counter or the UART error counter, the device SHALL discard all pending bytes and reset the parser. It SHALL NOT clear the counters or reinitialize the ring buffer. |
+| REQ-PROTO-107 | The counters SHALL be read and the pending bytes discarded in one critical section that restores the previous PRIMASK value. |
+| REQ-PROTO-108 | A completed packet SHALL be dispatched only if both counters are unchanged at the check that follows its last byte (the acceptance point). Otherwise it SHALL be dropped without a response. Loss after the acceptance point SHALL NOT revoke it. |
+| REQ-PROTO-109 | Reception interrupts SHALL stay enabled while a response is transmitted. |
+| REQ-PROTO-110 | The first PWM pulse after reset SHALL correspond to the initial requested angle of 135 degrees. |
+| REQ-PROTO-111 | The time base SHALL tick every 1 ms, and time comparisons SHALL stay correct across `uint32_t` wrap-around. |
+
+The loss check is conservative. The counters do not say where in the byte stream the loss happened, so a complete packet that was received before the loss, and not yet accepted, is dropped too. A Stop-and-Wait host sees a timeout.
+
+With a 1 ms time base a real gap of just over 19 ms can already count as 20 ms.
+
 ## 6. Sequence diagrams
 
 ### 6.1 Successful request
@@ -328,11 +346,14 @@ flowchart LR
 | Module | Proposed responsibility | Exists |
 |---|---|---|
 | `protocol.h` / `protocol.c` | Constants, IDs, status codes, packet type, serialization | Yes |
-| `parser.h` / `parser.c` | Byte stream to validated packets, resynchronization | Yes, not connected to the UART |
-| `dispatcher.h` / `dispatcher.c` | Command validation and execution, response content, logical state | Yes, not connected to hardware |
+| `parser.h` / `parser.c` | Byte stream to validated packets, resynchronization | Yes |
+| `dispatcher.h` / `dispatcher.c` | Command validation and execution, response content, logical state | Yes |
+| `app.h` / `app.c` | Main-loop processing, loss recovery, idle timeout | Yes |
+| `systick.h` / `systick.c` | 1 ms time base | Yes |
+| `critical.h` / `critical.c` | PRIMASK save and restore | Yes |
 | `crc16.h` / `crc16.c` | CRC-16/CCITT-FALSE | Yes |
-| `ring_buffer` | RX queue between ISR and main loop, dropped-byte counter | Yes, not connected to the UART |
-| `uart` | USART2 driver | Yes, partial (see section 11) |
+| `ring_buffer` | Time-stamped RX queue between ISR and main loop, dropped-byte counter | Yes |
+| `uart` | USART2 driver, RX interrupt, blocking TX | Yes |
 
 ### 8.1 Dispatcher interface
 
@@ -348,7 +369,7 @@ The diagram shows the data flow. In code the dispatcher does not call the servo 
 
 ## 9. Preliminary validation test matrix
 
-Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_dispatcher.md) and the [parser report](../validation/stage6_parser.md)). Host results: TC-PROTO-001..014, 020..022 and 027..031 PASS. TC-PROTO-025 is PARTIAL (dropped-byte wrap covered; the UART error counter wrap is not). TC-PROTO-024 is NOT RUN (UART driver). All HW tests (015..019, 023, 026) are NOT RUN. "Host" means a host-based test, "HW" means on the board.
+Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_dispatcher.md) and the [parser report](../validation/stage6_parser.md)). Host results: TC-PROTO-001..014, 020..022 and 027..031 PASS. TC-PROTO-025 is PARTIAL (dropped-byte wrap covered; the UART error counter wrap is not). TC-PROTO-024 PASS since stage 7 (`test_uart.c`). All HW tests (015..019, 023, 026) are NOT RUN. "Host" means a host-based test, "HW" means on the board.
 
 | Test ID | Level | Stimulus | Expected result | Requirements |
 |---|---|---|---|---|
@@ -384,6 +405,22 @@ Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_di
 | TC-PROTO-030 | Host | Two dispatcher contexts | Changes in one do not affect the other | 102 |
 | TC-PROTO-031 | Host | Stateful command sequence through ring buffer, parser, dispatcher and serializer | Exact response bytes and state after each step | 041, 050, 070, 081, 102 |
 
+Stage 7 tests, status on 2026-12-29. Host tests run the real application layer, UART interrupt body, ring buffer and protocol modules; the registers, clock, servo, transmitter and interrupt masking are test doubles.
+
+| Test ID | Level | Stimulus | Expected result | Requirements | Status |
+|---|---|---|---|---|---|
+| TC-PROTO-032 | Host | Bytes received at chosen times, processed much later | Judged by reception times | 103 | PASS |
+| TC-PROTO-033 | Host | Gap of 19 and 20 ms, idle and between queued bytes, also across counter wrap | 19 ms kept, 20 ms dropped | 096, 103, 111 | PASS |
+| TC-PROTO-034 | Host | Byte arriving just before the idle snapshot | Frame kept and answered | 104 | PASS |
+| TC-PROTO-035 | Host | Interrupt body with each error flag | Nothing queued, count +1 per interrupt | 072, 105 | PASS |
+| TC-PROTO-036 | Host | UART error or ring overflow with a frame pending or partly parsed | Discarded, counters kept, next PING answered | 106 | PASS |
+| TC-PROTO-037 | Host | Error injected between the last byte and the acceptance check; during transmission | First: no response, no servo call. Second: the accepted packet is answered | 108 | PASS |
+| TC-PROTO-038 | Host | `app_poll()` entered with interrupts already masked | Still masked afterwards | 107 | PASS |
+| TC-PROTO-039 | Host | PING received while a response is being sent | Both answered | 109 | PASS |
+| TC-PROTO-040 | Host | Start-up PWM configuration on a register block in RAM; no request yet | CCR1 = 1750, no servo call, GET_ANGLE = 135 | 051, 110 | PASS |
+| TC-PROTO-041 | Host | SysTick configuration at 16 MHz | Reload 15999, processor clock, interrupt enabled | 111 | PASS |
+| TC-PROTO-042 | HW | Logic analyzer on PA6 from reset | First pulse 1.75 ms | 110 | NOT RUN |
+
 REQ-PROTO-005 and REQ-PROTO-014 are also checked by review. REQ-PROTO-074 is checked by review only.
 
 ## 10. Decisions, open items and assumptions
@@ -403,6 +440,7 @@ REQ-PROTO-005 and REQ-PROTO-014 are also checked by review. REQ-PROTO-074 is che
 | OQ-11 | No additional diagnostic counters in v1.0. | 074 |
 | OQ-12 | The maximum length is tested at parser level. | 012 |
 | OQ-13 | Valid packets are processed. Loss of information is handled by the recovery mechanism of t34. | 007 |
+| OQ-13 (t34) | Lost bytes and UART errors discard pending data and reset the parser (section 5.2). | 105..108 |
 | OQ-06 | Reset-and-search recovery. A header inside a frame in progress does not restart parsing. `AA AA 55` keeps the header. | 097, 098, 099 |
 | OQ-07 | There is an inter-byte timeout, initially 20 ms. | 096 |
 
@@ -411,7 +449,6 @@ REQ-PROTO-005 and REQ-PROTO-014 are also checked by review. REQ-PROTO-074 is che
 | ID | Item | Affects |
 |---|---|---|
 | OQ-08 (details) | What does the host's recovery step consist of? To be defined later. | host tool, TC-PROTO-026 |
-| OQ-13 (t34) | How is lost information (for example, ring buffer overflow) recovered from? The buffer holds 63 bytes; excess bytes are dropped and counted. The parser is not told about dropped bytes or UART errors yet (stage 7). | parser, TC-PROTO-027 |
 
 ### 10.3 Assumptions
 
@@ -423,14 +460,13 @@ Assumptions made while writing this document:
 
 ## 11. Implementation status
 
-State of the working tree on branch `ring-buffer` on 2026-12-29.
+State on 2026-12-29, branch `stage7-integration`. Details: [stage 7 report](../validation/stage7_integration.md).
 
 | Item | Status |
 |---|---|
-| USART2 configuration, 115200 8N1 | Implemented. Register tests TC-011..019 passed ([stage 5 report](../validation/stage5_uart_interrupts.md)). |
-| RX interrupt and UART error counter | Implemented. The counter has no accessor yet. Automated HW tests TC-020..024 were not run according to the stage 5 report. |
-| Ring buffer with dropped-byte counter | Implemented and host-tested, not committed. Not connected to the ISR. |
-| Servo PWM driver | Implemented. Limits and the requested angle live in the dispatcher, not in the driver. |
-| CRC, parser, dispatcher, serializer | Implemented and host-tested, not committed. Not connected to the UART; not run on hardware. |
+| USART2 configuration, 115200 8N1 | Implemented. Register tests TC-011..019 passed on an earlier image ([stage 5 report](../validation/stage5_uart_interrupts.md)). |
+| RX interrupt to ring buffer, error counter and accessor | Implemented and host-tested. Not run on hardware. |
+| Application layer, time base, loss recovery, blocking TX | Implemented and host-tested. Not run on hardware. |
+| Servo PWM | Start-up now loads the 135 degree pulse first. Not re-measured on hardware. |
 | Host protocol tool | **Not implemented.** |
-| Tests TC-PROTO-001..031 | See the status note in section 9. |
+| Tests TC-PROTO-001..042 | See the status notes in section 9. All hardware tests are NOT RUN. |

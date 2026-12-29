@@ -1,20 +1,21 @@
+#include "app.h"
+#include "critical.h"
+#include "dispatcher.h"
 #include "exti.h"
 #include "gpio.h"
 #include "nvic.h"
 #include "rcc.h"
 #include "servo.h"
+#include "systick.h"
 #include "timer.h"
 #include "uart.h"
 
+#define CORE_CLOCK 16000000U // HSI, no prescalers
 #define UART_CLOCK 16000000U
 #define UART_BAUD_RATE 115200U
 
 #define PWM_PIN 6U
 #define PWM_AF 2U
-
-#define PWM_PSC 15U
-#define PWM_ARR 19999U
-#define PWM_CCR 1250U
 
 #define UART_TX_PIN 2U
 #define UART_RX_PIN 3U
@@ -22,6 +23,18 @@
 
 #define LED_PIN 5U
 #define BUTTON_PIN 13U
+
+// Written by the USART2 ISR (rx) and the main loop.
+static AppContext app;
+
+static void transmit_response(const uint8_t *data, size_t length) {
+    uart_write(USART2, data, length);
+}
+
+static const AppDependencies app_dependencies = {
+    servo_set_angle,   systick_millis, uart_get_error_count,
+    transmit_response, critical_enter, critical_exit,
+};
 
 int main(void) {
     // Enable peripheral clocks
@@ -31,18 +44,16 @@ int main(void) {
     rcc_enable_gpioc();
     rcc_enable_syscfg();
 
-    // Connect PA6 to TIM3_CH1
+    // Configure PWM with the dispatcher's initial angle already loaded, then
+    // connect PA6 to TIM3_CH1 and start. The stopped counter already drives the
+    // output high, so these steps stay adjacent.
+    servo_pwm_init(TIM3, DISPATCHER_INITIAL_ANGLE);
     gpio_set_alternate_function(GPIOA, PWM_PIN, PWM_AF);
     gpio_set_mode(GPIOA, PWM_PIN, GPIO_MODE_ALTERNATE);
-
-    // Configure PWM
-    timer_pwm_init(TIM3, PWM_PSC, PWM_ARR, PWM_CCR);
-
-    // Start hardware timer
     timer_start(TIM3);
 
-    // set servo angle to 135
-    servo_set_angle(135);
+    // Time base and application state must exist before reception starts
+    const bool ready = systick_init(CORE_CLOCK) && app_init(&app, &app_dependencies);
 
     // Connect PA2 and PA3 to USART2
     gpio_set_alternate_function(GPIOA, UART_TX_PIN, UART_AF);
@@ -53,9 +64,11 @@ int main(void) {
     // Set USART connection and registers.
     uart_init(USART2, UART_CLOCK, UART_BAUD_RATE);
 
-    nvic_enable_irq(USART2_IRQ);
-
-    uart_enable_rx_interrupt(USART2);
+    if (ready) {
+        uart_rx_attach(&app.rx);
+        nvic_enable_irq(USART2_IRQ);
+        uart_enable_rx_interrupt(USART2);
+    }
 
     // Configure LED and button
     gpio_set_mode(GPIOA, LED_PIN, GPIO_MODE_OUTPUT);
@@ -71,6 +84,7 @@ int main(void) {
     nvic_enable_irq(EXTI15_10_IRQ);
 
     while (1) {
+        app_poll(&app);
     }
 }
 

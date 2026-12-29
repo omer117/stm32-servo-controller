@@ -46,8 +46,10 @@ static void drain(void)
     ProtocolPacket request;
     ProtocolPacket response;
 
-    while (ring_buffer_pop(&rx, &byte)) {
-        if (!parser_feed_byte(&parser, byte, now_ms++, &request)) {
+    uint32_t received_ms;
+
+    while (ring_buffer_pop(&rx, &byte, &received_ms)) {
+        if (!parser_feed_byte(&parser, byte, received_ms, &request)) {
             continue;
         }
         packets_dispatched++;
@@ -60,7 +62,7 @@ static void drain(void)
 static void receive(const uint8_t *bytes, size_t length)
 {
     for (size_t i = 0U; i < length; i++) {
-        (void)ring_buffer_push(&rx, bytes[i]);
+        (void)ring_buffer_push(&rx, bytes[i], now_ms++);
     }
 }
 

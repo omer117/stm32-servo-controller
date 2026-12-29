@@ -14,7 +14,13 @@ bool ring_buffer_is_full(const RingBuffer *rb) {
     return next_head == rb->tail;
 }
 
-bool ring_buffer_push(RingBuffer *rb, uint8_t data) {
+void ring_buffer_discard_all(RingBuffer *rb) {
+    uint32_t head = atomic_load_explicit(&rb->head, memory_order_acquire);
+
+    atomic_store_explicit(&rb->tail, head, memory_order_release);
+}
+
+bool ring_buffer_push(RingBuffer *rb, uint8_t data, uint32_t timestamp_ms) {
     uint32_t head = atomic_load_explicit(&rb->head, memory_order_relaxed);
     uint32_t tail = atomic_load_explicit(&rb->tail, memory_order_acquire);
     uint32_t next = (head + 1U) % RING_BUFFER_SIZE;
@@ -29,11 +35,12 @@ bool ring_buffer_push(RingBuffer *rb, uint8_t data) {
 
 
     rb->data[head] = data;
+    rb->timestamp_ms[head] = timestamp_ms;
     atomic_store_explicit(&rb->head, next, memory_order_release);
     return true;
 }
 
-bool ring_buffer_pop(RingBuffer *rb, uint8_t *data) {
+bool ring_buffer_pop(RingBuffer *rb, uint8_t *data, uint32_t *timestamp_ms) {
     uint32_t tail = atomic_load_explicit(&rb->tail, memory_order_relaxed);
     uint32_t head = atomic_load_explicit(&rb->head, memory_order_acquire);
 
@@ -42,6 +49,7 @@ bool ring_buffer_pop(RingBuffer *rb, uint8_t *data) {
     }
 
     *data = rb->data[tail];
+    *timestamp_ms = rb->timestamp_ms[tail];
     uint32_t next = (tail + 1U) % RING_BUFFER_SIZE;
     atomic_store_explicit(&rb->tail, next, memory_order_release);
     return true;

@@ -16,6 +16,10 @@ TESTS = {
     "parser": ["firmware/drivers/parser.c", "firmware/drivers/crc16.c"],
     "protocol": ["firmware/drivers/protocol.c", "firmware/drivers/crc16.c"],
     "dispatcher": ["firmware/drivers/dispatcher.c"],
+    "systick": ["firmware/drivers/systick.c"],
+    "uart": ["firmware/drivers/uart.c", "firmware/drivers/ring_buffer.c",
+             "firmware/drivers/systick.c"],
+    "servo": ["firmware/drivers/servo.c", "firmware/drivers/timer.c"],
 }
 # Software integration test, kept in tests/integration.
 INTEGRATION = {
@@ -23,6 +27,8 @@ INTEGRATION = {
                       "firmware/drivers/parser.c", "firmware/drivers/protocol.c",
                       "firmware/drivers/dispatcher.c"],
 }
+INTEGRATION["app"] = ["firmware/src/app.c", "firmware/drivers/uart.c",
+                      "firmware/drivers/systick.c", *INTEGRATION["protocol_path"]]
 FLAGS = ["-std=c11", "-Wall", "-Wextra", "-g", "-O1",
          "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
          "-Ifirmware/include"]

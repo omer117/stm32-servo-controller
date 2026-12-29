@@ -104,6 +104,21 @@ typedef struct {
 #define NVIC_ISER ((volatile uint32_t *)NVIC_ISER_BASE)
 #define NVIC_ICER ((volatile uint32_t *)NVIC_ICER_BASE)
 
+// SysTick (ARM Cortex-M4 core peripheral, PM0214 section 4.5)
+#define SYSTICK_BASE 0xE000E010UL
+
+typedef struct {
+    volatile uint32_t CSR;         // 0x00 control and status (STK_CTRL)
+    volatile uint32_t RVR;         // 0x04 reload value, 24 bits (STK_LOAD)
+    volatile uint32_t CVR;         // 0x08 current value, any write clears it (STK_VAL)
+    volatile const uint32_t CALIB; // 0x0C calibration
+} SysTick_TypeDef;
+
+_Static_assert(offsetof(SysTick_TypeDef, RVR) == 0x04, "RVR offset");
+_Static_assert(offsetof(SysTick_TypeDef, CVR) == 0x08, "CVR offset");
+
+#define SYSTICK ((SysTick_TypeDef *)SYSTICK_BASE)
+
 #define USART2_IRQ 38U
 #define EXTI15_10_IRQ 40U
 

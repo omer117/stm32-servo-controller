@@ -75,3 +75,11 @@ The counts change when the parser, the tests or the generators change.
 - `diff_parser.py` holds its own model of the framing rules (timeout 20 ms, maximum length 32).
   Change it together with REQ-PROTO-096..099, and write the change from the specification, not
   from the C code.
+
+## Stage 7 integration code
+
+`mutate_app.py` injects 18 defects into `app.c`, the UART interrupt body and the ring buffer, on
+temporary copies, and expects `test_app`, `test_uart` or `test_ring_buffer` to fail for each.
+Needs Python 3.10+ and gcc; `python tests/unit/robustness/mutate_app.py`. Expected:
+`18 of 18 mutations detected`. `run_sanitizers.py` also covers the systick, uart, servo and app
+suites.
