@@ -2,12 +2,11 @@
 
 Register-level firmware for the STM32F446RE (ARM Cortex-M4) that drives an SG90 hobby servo with a hardware PWM timer and is being built to accept commands over a binary UART protocol with CRC-16 framing. No HAL, no RTOS, no vendor libraries: every peripheral is configured directly through its registers, and every result below links to the evidence it comes from.
 
-<!--
-Demonstration video: add it here once it is uploaded.
-Drag stm32-servo-controller-demo.mp4 into this README in the GitHub web editor (or into any issue
-comment) and paste the https://github.com/user-attachments/assets/... link it produces on its own
-line. GitHub renders that link as an inline video player.
--->
+
+
+https://github.com/user-attachments/assets/1f1b0496-af33-44e4-9a02-eb9645fcb245
+
+
 
 > **Status (main branch, 2026-12-29).** PWM generation and the servo driver are verified on hardware. The USART2 driver and its RX interrupt are implemented; register configuration is verified on hardware. The protocol core (ring buffer, parser, CRC, dispatcher, serializer) is implemented and tested on the host only, and is **not yet connected** to the UART in the firmware on this branch. See [Known limitations](#known-limitations).
 
