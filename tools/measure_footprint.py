@@ -8,6 +8,7 @@ script fails if a function with an indirect call is missing from the list.
 
 Needs make and the arm-none-eabi tools on PATH (MSYS2 UCRT64 on Windows).
 """
+import os
 import re
 import shutil
 import subprocess
@@ -50,7 +51,13 @@ char ProtocolPacket_size[sizeof(ProtocolPacket)];
 """
 
 
+# make and the ARM tools live in MSYS2; a Windows Python does not have them on PATH.
+MSYS_DIRS = [r"C:\msys64\ucrt64\bin", r"C:\msys64\usr\bin"]
+
+
 def run(*cmd):
+    os.environ["PATH"] = os.pathsep.join([os.environ["PATH"], *MSYS_DIRS])
+    cmd = [shutil.which(cmd[0]) or cmd[0], *cmd[1:]]
     return subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, text=True).stdout
 
 
