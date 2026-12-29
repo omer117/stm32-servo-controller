@@ -357,7 +357,7 @@ def first_pulse(bench, checks):
 
 @case("HW-7-10", "Limits and rejected requests leave the PWM unchanged", "041, 081, 082, 090, 093, 094",
       "analyzer", "SET_LIMITS 60..120, both limits, then angles outside them, invalid limits, a wrong "
-      "length and a corrupted SET_ANGLE", "1333 and 1667 us at the limits; the pulse does not change "
+      "length and a corrupted SET_ANGLE", "1333 and 1666 us at the limits; the pulse does not change "
       "after any rejected request")
 def pwm_under_limits(bench, checks):
     bench.require_analyzer()

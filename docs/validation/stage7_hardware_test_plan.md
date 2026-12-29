@@ -1,7 +1,7 @@
 # Stage 7 hardware test plan
 
-Date: 2026-12-29. **Every hardware test below is NOT RUN.** The host tool and runner have been
-checked only against a firmware simulator and fake GDB, serial and analyzer objects.
+Date: 2026-12-29. This is the plan. Results are in the
+[final validation report](final_validation_report.md).
 
 ## Equipment
 
@@ -54,7 +54,7 @@ reports to `build/protocol-sim/`.
 | TC-PROTO-015 | SET_LIMITS does not move the servo | 083 | analyzer | auto | SET_ANGLE 90, capture, SET_LIMITS 45..135, capture | 1500 us pulse in both captures |
 | TC-PROTO-017 | SET_ANGLE drives the PWM | 040, 042 | analyzer | auto | SET_ANGLE 45, 90, 135, then the out of range value 200 | Pulse 1250, 1500, 1750 us; unchanged after the rejection |
 | TC-PROTO-042 | First PWM pulse after reset | 110 | analyzer | auto | Capture PA6 while the controller is reset | The first pulse is 1750 us |
-| HW-7-10 | Limits and rejected requests leave the PWM unchanged | 041, 081, 082, 090, 093, 094 | analyzer | auto | SET_LIMITS 60..120, both limits, then angles outside them, invalid limits, a wrong length and a corrupted SET_ANGLE | 1333 and 1667 us at the limits; the pulse does not change after any rejected request |
+| HW-7-10 | Limits and rejected requests leave the PWM unchanged | 041, 081, 082, 090, 093, 094 | analyzer | auto | SET_LIMITS 60..120, both limits, then angles outside them, invalid limits, a wrong length and a corrupted SET_ANGLE | 1333 and 1666 us at the limits; the pulse does not change after any rejected request |
 | HW-7-08 | Servo motion | 040, 110 | servo | manual | Reset, then SET_ANGLE 45, 90, 135 | No jump at reset; the horn moves to each angle |
 
 Verdicts: PASS, FAIL, NOT RUN (an infrastructure problem or missing equipment), and SIM-PASS or
@@ -62,11 +62,12 @@ SIM-FAIL for simulated runs, which are not evidence about the hardware.
 
 ## Existing hardware scripts
 
-Run these as well; they are unchanged.
+Run these as well.
 
 | Test ID | Check | Requirements | Equipment | Command (in `tests/hardware/`) | Flashes the board |
 |---|---|---|---|---|---|
 | TC-006..010 | `servo_set_angle()` pulse, frequency, duty | REQ-PROTO-040 | analyzer | `run_servo_angle_tests.py` | no |
+| HW-7-08 without the reset part | Servo motion with PWM capture, over the serial port only | REQ-PROTO-040, 042 | servo and analyzer | `run_servo_motion.py` | no, and never resets |
 | TC-011..019 | USART2, clock and pin configuration | REQ-PROTO-001 | nucleo | `run_uart_tests.py` | **yes** |
 | TC-020..024 | Interrupt reception, overrun, recovery, BREAK | REQ-PROTO-072 | nucleo | `run_uart_irq_tests.py` | **yes** |
 
@@ -78,7 +79,7 @@ Run these as well; they are unchanged.
 | Acceptance point (REQ-PROTO-108) | Needs an error between two instructions | `test_app.c` |
 | Critical section and idle snapshot race (REQ-PROTO-104, 107) | Same | `test_app.c`, disassembly |
 | 19 ms against 20 ms (REQ-PROTO-096) | USB serial timing jitter | `test_app.c`, parser tests |
-| Framing, parity and noise errors | No proven way to inject them (TC-024 may be INCONCLUSIVE) | `test_uart.c` |
+| Framing, parity and noise errors | No proven way to inject them: the ST-LINK turns a BREAK into a reset (TC-024 is INCONCLUSIVE) | `test_uart.c` |
 | Millisecond counter wrap (REQ-PROTO-111) | 49.7 days | `test_app.c` |
 
 ## What the simulator does and does not model
@@ -105,9 +106,9 @@ Whether the failed request was executed stays unknown; GET_ANGLE or GET_STATUS c
 
 - `uart_send_byte()` has no timeout and there is no watchdog. No test provokes a stuck TXE.
 - Loss handling is conservative and may drop a good packet.
-- Unverified until measured: SysTick period (HW-7-01), first PWM pulse (TC-PROTO-042), stack depth
-  (HW-7-06), response latency (TC-PROTO-018, HW-7-05). CPU time per byte has no test.
+- The first PWM pulse (TC-PROTO-042) is not verified. CPU time per byte has no test.
 - HW-7-06 sees only the deepest path that the test traffic happened to reach, within a 4 KiB window.
-- TC-PROTO-042 and HW-7-01 rely on OpenOCD behaviour that has not been tried on this setup
-  (`monitor sleep` with the target halted, memory reads through the TCL port 6666).
+- TC-PROTO-042 needs a pull-down resistor on PA6: the pin floats during reset.
+- `run_protocol_tests.py --equipment servo` resets the MCU. With a powered servo use
+  `run_servo_motion.py` instead.
 - The servo cases are operator observations, not measurements.

@@ -1,0 +1,17 @@
+M1 length > 32 -> >= 32: DETECTED (4) max_payload_accepted, nothing_reported_before_last_byte, truncated_frame_dropped_by_idle_timeout, slow_frame_within_inter_byte_limit
+M2 overlapping header broken: DETECTED (1) overlapping_header
+M3 received CRC byte order swapped: DETECTED (31) valid_ping, valid_set_angle, max_payload_accepted, no_stale_payload_after_longer_frame
+M4 CRC validation skipped: DETECTED (4) corrupted_crc_rejected_then_recovers, swapped_crc_bytes_rejected, every_single_bit_flip_is_rejected, truncated_frame_without_gap_loses_next_frame
+M5 publish before final byte: DETECTED (29) valid_ping, valid_set_angle, max_payload_accepted, no_stale_payload_after_longer_frame
+M6a timeout boundary < -> <=: DETECTED (5) timeout_at_threshold_drops_frame, late_byte_is_processed_as_new_input, timeout_also_applies_after_first_header_byte, configured_timeout_is_used
+M6b timeout boundary off by one early: DETECTED (5) timeout_just_below_threshold_keeps_frame, byte_just_below_threshold_continues_frame, slow_frame_within_inter_byte_limit, configured_timeout_is_used
+M7 restart on AA 55 inside payload: DETECTED (2) header_inside_payload_does_not_restart, header_values_in_command_and_payload
+M8 timeout not rollover safe: DETECTED (3) configured_timeout_is_used, timeout_across_timestamp_rollover, frame_received_across_rollover
+M9 last byte time not updated: DETECTED (7) max_payload_accepted, nothing_reported_before_last_byte, timeout_just_below_threshold_keeps_frame, byte_just_below_threshold_continues_frame
+M10 no timeout check on late byte: DETECTED (1) late_byte_is_processed_as_new_input
+M11 rejected 0xAA not reused: DETECTED (2) rejected_length_0xAA_reused_as_header, bad_crc_high_byte_0xAA_reused_as_header
+M12 stale payload published: DETECTED (3) no_stale_payload_after_longer_frame, consecutive_frames, all_specification_frames
+M13 CRC not re-initialised per frame: DETECTED (7) no_stale_payload_after_longer_frame, consecutive_frames, all_specification_frames, corrupted_crc_rejected_then_recovers
+M14 length byte left out of CRC: DETECTED (29) valid_ping, valid_set_angle, max_payload_accepted, no_stale_payload_after_longer_frame
+15 of 15 mutations detected
+exit 0

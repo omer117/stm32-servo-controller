@@ -1,5 +1,8 @@
 # Stage 5: UART and interrupts - validation status
 
+> Status at the end of stage 5. TC-020..024 have since been run; see the
+> [final validation report](final_validation_report.md).
+
 Board: NUCLEO-F446RE, USART2 on PA2 (TX) / PA3 (RX) through the ST-LINK virtual COM port, 115200 8N1, HSI 16 MHz.
 
 ## What was built

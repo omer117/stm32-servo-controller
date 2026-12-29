@@ -1,0 +1,29 @@
+build/measure/firmware.elf  :
+section            size        addr
+.isr_vector         452   134217728
+.text              5312   134218180
+.bss                560   536870912
+   text	   data	    bss	    dec	    hex	filename
+   5764	      0	    560	   6324	   18b4	build/measure/firmware.elf
+
+RAM of types, bytes:
+  AppContext_total                  536
+  AppDependencies_size               24
+  DispatcherContext_size             16
+  PacketParser_size                  48
+  ProtocolPacket_size                34
+  RingBuffer_array_of_structs       524
+  RingBuffer_stage6                  76
+  RingBuffer_timestamped            332
+
+Thread mode: 200 B
+  Reset_Handler -> main -> app_poll -> answer_request -> dispatcher_handle -> handle_get_status -> read_diagnostics -> ring_buffer_get_dropped
+USART2_IRQHandler: 120 B
+  USART2_IRQHandler -> uart_rx_handle -> ring_buffer_push
+SysTick_Handler: 4 B
+  SysTick_Handler
+EXTI15_10_IRQHandler: 4 B
+  EXTI15_10_IRQHandler
+
+Worst case: 200 + 36 (exception frame) + 120 = 356 B (fault handlers not included)
+exit 0

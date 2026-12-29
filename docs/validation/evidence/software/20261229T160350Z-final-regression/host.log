@@ -1,0 +1,227 @@
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_ring_buffer.c third_party/unity/src/unity.c firmware/drivers/ring_buffer.c -o build/unit/test_ring_buffer.exe
+./build/unit/test_ring_buffer.exe
+tests/unit/test_ring_buffer.c:370:test_smoke_infrastructure_works:PASS
+tests/unit/test_ring_buffer.c:371:test_ring_buffer_init:PASS
+tests/unit/test_ring_buffer.c:372:test_push_then_pop_single_byte:PASS
+tests/unit/test_ring_buffer.c:373:test_push_63_bytes_succeeds:PASS
+tests/unit/test_ring_buffer.c:374:test_push_64th_byte_rejected_when_full:PASS
+tests/unit/test_ring_buffer.c:375:test_pop_from_empty_fails_and_leaves_output:PASS
+tests/unit/test_ring_buffer.c:376:test_fifo_order_preserved:PASS
+tests/unit/test_ring_buffer.c:377:test_wraparound_of_head_and_tail:PASS
+tests/unit/test_ring_buffer.c:378:test_failed_push_preserves_contents_and_indices:PASS
+tests/unit/test_ring_buffer.c:379:test_failed_pop_preserves_contents_and_indices:PASS
+tests/unit/test_ring_buffer.c:380:test_data_values_0x00_and_0xFF:PASS
+tests/unit/test_ring_buffer.c:381:test_multiple_fill_and_drain_cycles:PASS
+tests/unit/test_ring_buffer.c:382:test_dropped_is_zero_after_init_of_dirty_memory:PASS
+tests/unit/test_ring_buffer.c:383:test_successful_operations_do_not_change_dropped:PASS
+tests/unit/test_ring_buffer.c:384:test_failed_pop_does_not_change_dropped:PASS
+tests/unit/test_ring_buffer.c:385:test_each_push_to_full_buffer_adds_exactly_one:PASS
+tests/unit/test_ring_buffer.c:386:test_dropped_pushes_do_not_overwrite_data:PASS
+tests/unit/test_ring_buffer.c:387:test_normal_operation_resumes_after_space_is_freed:PASS
+tests/unit/test_ring_buffer.c:388:test_reinit_without_concurrent_use_resets_dropped_and_queue:PASS
+tests/unit/test_ring_buffer.c:389:test_each_byte_keeps_its_own_timestamp:PASS
+tests/unit/test_ring_buffer.c:390:test_failed_pop_and_push_leave_timestamps:PASS
+tests/unit/test_ring_buffer.c:391:test_discard_all_empties_and_keeps_counter:PASS
+
+-----------------------
+22 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_crc16.c third_party/unity/src/unity.c firmware/drivers/crc16.c -o build/unit/test_crc16.exe
+./build/unit/test_crc16.exe
+tests/unit/test_crc16.c:187:test_empty_input_returns_initial_value:PASS
+tests/unit/test_crc16.c:188:test_ascii_1:PASS
+tests/unit/test_crc16.c:189:test_ascii_123456789_check_value:PASS
+tests/unit/test_crc16.c:191:test_frame_ping_request:PASS
+tests/unit/test_crc16.c:192:test_frame_ping_response_ok:PASS
+tests/unit/test_crc16.c:193:test_frame_set_angle_90_request:PASS
+tests/unit/test_crc16.c:194:test_frame_set_angle_response_ok:PASS
+tests/unit/test_crc16.c:195:test_frame_set_angle_200_request:PASS
+tests/unit/test_crc16.c:196:test_frame_set_angle_response_out_of_range:PASS
+tests/unit/test_crc16.c:197:test_frame_get_angle_request:PASS
+tests/unit/test_crc16.c:198:test_frame_get_angle_response_90:PASS
+tests/unit/test_crc16.c:199:test_frame_get_status_request:PASS
+tests/unit/test_crc16.c:200:test_frame_get_status_response:PASS
+tests/unit/test_crc16.c:201:test_frame_set_limits_30_150_request:PASS
+tests/unit/test_crc16.c:202:test_frame_set_limits_response_ok:PASS
+tests/unit/test_crc16.c:203:test_frame_unknown_command_request:PASS
+tests/unit/test_crc16.c:204:test_frame_unknown_command_response:PASS
+tests/unit/test_crc16.c:206:test_every_single_bit_flip_changes_crc:PASS
+tests/unit/test_crc16.c:207:test_byte_order_changes_crc:PASS
+tests/unit/test_crc16.c:209:test_binary_0x00_and_0xFF:PASS
+tests/unit/test_crc16.c:210:test_long_runs_of_0x00_and_0xFF:PASS
+tests/unit/test_crc16.c:211:test_all_256_byte_values:PASS
+tests/unit/test_crc16.c:213:test_incremental_empty_input_is_initial_value:PASS
+tests/unit/test_crc16.c:214:test_incremental_check_value:PASS
+tests/unit/test_crc16.c:215:test_incremental_equals_full_buffer_for_every_length:PASS
+
+-----------------------
+25 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_parser.c third_party/unity/src/unity.c firmware/drivers/parser.c firmware/drivers/crc16.c -o build/unit/test_parser.exe
+./build/unit/test_parser.exe
+tests/unit/test_parser.c:472:test_valid_ping:PASS
+tests/unit/test_parser.c:473:test_valid_set_angle:PASS
+tests/unit/test_parser.c:474:test_empty_payload_goes_from_command_to_crc:PASS
+tests/unit/test_parser.c:475:test_max_payload_accepted:PASS
+tests/unit/test_parser.c:476:test_no_stale_payload_after_longer_frame:PASS
+tests/unit/test_parser.c:477:test_consecutive_frames:PASS
+tests/unit/test_parser.c:478:test_packet_survives_later_input_until_next_frame:PASS
+tests/unit/test_parser.c:479:test_header_inside_payload_does_not_restart:PASS
+tests/unit/test_parser.c:480:test_header_values_in_command_and_payload:PASS
+tests/unit/test_parser.c:481:test_semantically_invalid_arguments_are_accepted:PASS
+tests/unit/test_parser.c:482:test_all_specification_frames:PASS
+tests/unit/test_parser.c:484:test_length_33_rejected_then_recovers:PASS
+tests/unit/test_parser.c:485:test_length_255_rejected_then_recovers:PASS
+tests/unit/test_parser.c:486:test_rejected_length_0xAA_reused_as_header:PASS
+tests/unit/test_parser.c:488:test_corrupted_crc_rejected_then_recovers:PASS
+tests/unit/test_parser.c:489:test_swapped_crc_bytes_rejected:PASS
+tests/unit/test_parser.c:490:test_crc_decoded_little_endian:PASS
+tests/unit/test_parser.c:491:test_every_single_bit_flip_is_rejected:PASS
+tests/unit/test_parser.c:492:test_bad_crc_high_byte_0xAA_reused_as_header:PASS
+tests/unit/test_parser.c:493:test_good_frame_crc_high_0xAA_is_not_reused:PASS
+tests/unit/test_parser.c:494:test_nothing_reported_before_last_byte:PASS
+tests/unit/test_parser.c:496:test_noise_before_header:PASS
+tests/unit/test_parser.c:497:test_overlapping_header:PASS
+tests/unit/test_parser.c:498:test_repeated_0xAA_stays_waiting_for_0x55:PASS
+tests/unit/test_parser.c:500:test_truncated_frame_dropped_by_idle_timeout:PASS
+tests/unit/test_parser.c:501:test_timeout_just_below_threshold_keeps_frame:PASS
+tests/unit/test_parser.c:502:test_timeout_at_threshold_drops_frame:PASS
+tests/unit/test_parser.c:503:test_byte_just_below_threshold_continues_frame:PASS
+tests/unit/test_parser.c:504:test_late_byte_is_processed_as_new_input:PASS
+tests/unit/test_parser.c:505:test_slow_frame_within_inter_byte_limit:PASS
+tests/unit/test_parser.c:506:test_timeout_also_applies_after_first_header_byte:PASS
+tests/unit/test_parser.c:507:test_no_timeout_while_idle:PASS
+tests/unit/test_parser.c:508:test_configured_timeout_is_used:PASS
+tests/unit/test_parser.c:509:test_timeout_across_timestamp_rollover:PASS
+tests/unit/test_parser.c:510:test_frame_received_across_rollover:PASS
+tests/unit/test_parser.c:511:test_reset_during_partial_frame:PASS
+tests/unit/test_parser.c:512:test_truncated_frame_without_gap_loses_next_frame:PASS
+tests/unit/test_parser.c:514:test_independent_instances:PASS
+
+-----------------------
+38 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_protocol.c third_party/unity/src/unity.c firmware/drivers/protocol.c firmware/drivers/crc16.c -o build/unit/test_protocol.exe
+./build/unit/test_protocol.exe
+tests/unit/test_protocol.c:117:test_zero_length_payload:PASS
+tests/unit/test_protocol.c:118:test_one_byte_payload:PASS
+tests/unit/test_protocol.c:119:test_max_payload:PASS
+tests/unit/test_protocol.c:120:test_exact_capacity_is_enough:PASS
+tests/unit/test_protocol.c:121:test_every_short_capacity_writes_nothing:PASS
+tests/unit/test_protocol.c:122:test_length_above_32_writes_nothing:PASS
+tests/unit/test_protocol.c:123:test_null_arguments_fail:PASS
+
+-----------------------
+7 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_dispatcher.c third_party/unity/src/unity.c firmware/drivers/dispatcher.c -o build/unit/test_dispatcher.exe
+./build/unit/test_dispatcher.exe
+tests/unit/test_dispatcher.c:415:test_initial_state_and_no_servo_call:PASS
+tests/unit/test_dispatcher.c:416:test_init_rejects_missing_dependencies:PASS
+tests/unit/test_dispatcher.c:417:test_null_or_aliased_packets_are_errors:PASS
+tests/unit/test_dispatcher.c:418:test_unknown_commands:PASS
+tests/unit/test_dispatcher.c:419:test_incoming_responses_are_ignored:PASS
+tests/unit/test_dispatcher.c:420:test_wrong_lengths:PASS
+tests/unit/test_dispatcher.c:421:test_set_angle_accepts_range_ends:PASS
+tests/unit/test_dispatcher.c:422:test_set_angle_rejects_above_180:PASS
+tests/unit/test_dispatcher.c:423:test_set_angle_respects_configured_limits:PASS
+tests/unit/test_dispatcher.c:424:test_get_angle_tracks_last_accepted_request:PASS
+tests/unit/test_dispatcher.c:425:test_ping_changes_nothing:PASS
+tests/unit/test_dispatcher.c:426:test_get_status_little_endian:PASS
+tests/unit/test_dispatcher.c:427:test_get_status_reads_counters_on_every_request:PASS
+tests/unit/test_dispatcher.c:428:test_set_limits_stores_without_moving:PASS
+tests/unit/test_dispatcher.c:429:test_set_limits_reversed:PASS
+tests/unit/test_dispatcher.c:430:test_set_limits_above_180:PASS
+tests/unit/test_dispatcher.c:431:test_set_limits_excluding_current_angle:PASS
+tests/unit/test_dispatcher.c:432:test_set_limits_invalid_and_excluding_is_out_of_range:PASS
+tests/unit/test_dispatcher.c:433:test_set_limits_equal:PASS
+tests/unit/test_dispatcher.c:434:test_set_limits_can_widen_again:PASS
+tests/unit/test_dispatcher.c:435:test_contexts_are_independent:PASS
+
+-----------------------
+21 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_systick.c third_party/unity/src/unity.c firmware/drivers/systick.c -o build/unit/test_systick.exe
+./build/unit/test_systick.exe
+tests/unit/test_systick.c:53:test_configure_16mhz:PASS
+tests/unit/test_systick.c:54:test_configure_rejects_unrepresentable_reload:PASS
+tests/unit/test_systick.c:55:test_configure_maximum_clock:PASS
+tests/unit/test_systick.c:56:test_each_interrupt_adds_one_millisecond:PASS
+
+-----------------------
+4 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_uart.c third_party/unity/src/unity.c firmware/drivers/uart.c firmware/drivers/ring_buffer.c firmware/drivers/systick.c -o build/unit/test_uart.exe
+./build/unit/test_uart.exe
+tests/unit/test_uart.c:124:test_byte_is_queued_with_its_reception_time:PASS
+tests/unit/test_uart.c:125:test_bytes_with_errors_are_not_queued:PASS
+tests/unit/test_uart.c:126:test_several_flags_count_once:PASS
+tests/unit/test_uart.c:127:test_no_flags_does_nothing:PASS
+tests/unit/test_uart.c:128:test_full_buffer_counts_the_drop:PASS
+tests/unit/test_uart.c:129:test_detached_receiver_discards:PASS
+tests/unit/test_uart.c:130:test_write_sends_to_the_data_register:PASS
+
+-----------------------
+7 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/unit
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/unit/test_servo.c third_party/unity/src/unity.c firmware/drivers/servo.c firmware/drivers/timer.c -o build/unit/test_servo.exe
+./build/unit/test_servo.exe
+tests/unit/test_servo.c:40:test_first_pulse_is_the_initial_angle:PASS
+tests/unit/test_servo.c:41:test_initial_angle_range:PASS
+
+-----------------------
+2 Tests 0 Failures 0 Ignored 
+OK
+mkdir -p build/integration
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/integration/test_protocol_path.c firmware/drivers/ring_buffer.c firmware/drivers/crc16.c firmware/drivers/parser.c firmware/drivers/protocol.c firmware/drivers/dispatcher.c third_party/unity/src/unity.c -o build/integration/test_protocol_path.exe
+mkdir -p build/integration
+gcc -std=c11 -Wall -Wextra -g -O0 -DUNITY_EXCLUDE_SETJMP_H -I third_party/unity/src -I firmware/include tests/integration/test_app.c firmware/src/app.c firmware/drivers/uart.c firmware/drivers/systick.c firmware/drivers/ring_buffer.c firmware/drivers/crc16.c firmware/drivers/parser.c firmware/drivers/protocol.c firmware/drivers/dispatcher.c third_party/unity/src/unity.c -o build/integration/test_app.exe
+./build/integration/test_protocol_path.exe
+tests/integration/test_protocol_path.c:311:test_specification_frames_parse_and_serialize:PASS
+tests/integration/test_protocol_path.c:312:test_command_sequence:PASS
+tests/integration/test_protocol_path.c:313:test_corrupted_frames_never_reach_the_dispatcher:PASS
+tests/integration/test_protocol_path.c:314:test_incomplete_frame_gives_no_response:PASS
+tests/integration/test_protocol_path.c:315:test_invalid_frame_length_gives_no_response:PASS
+tests/integration/test_protocol_path.c:316:test_wrong_command_length_is_answered:PASS
+tests/integration/test_protocol_path.c:317:test_incoming_responses_do_not_loop:PASS
+tests/integration/test_protocol_path.c:318:test_back_to_back_requests:PASS
+tests/integration/test_protocol_path.c:319:test_ring_buffer_overflow_is_reported:PASS
+
+-----------------------
+9 Tests 0 Failures 0 Ignored 
+OK
+./build/integration/test_app.exe
+tests/integration/test_app.c:456:test_startup_is_silent_and_reports_135:PASS
+tests/integration/test_app.c:457:test_init_rejects_missing_dependencies:PASS
+tests/integration/test_app.c:458:test_earlier_uart_errors_are_not_new_loss:PASS
+tests/integration/test_app.c:459:test_every_command:PASS
+tests/integration/test_app.c:460:test_get_status_reports_both_counters:PASS
+tests/integration/test_app.c:461:test_invalid_crc_is_silent:PASS
+tests/integration/test_app.c:462:test_rejected_commands_never_move_the_servo:PASS
+tests/integration/test_app.c:463:test_requests_queued_together_are_all_answered:PASS
+tests/integration/test_app.c:464:test_uart_error_discards_pending_bytes:PASS
+tests/integration/test_app.c:465:test_overflow_discards_and_keeps_counters:PASS
+tests/integration/test_app.c:466:test_loss_during_a_partial_frame_resets_the_parser:PASS
+tests/integration/test_app.c:467:test_loss_before_dispatch_drops_the_packet:PASS
+tests/integration/test_app.c:468:test_loss_during_transmit_keeps_the_answered_packet:PASS
+tests/integration/test_app.c:469:test_bytes_received_while_transmitting_are_processed:PASS
+tests/integration/test_app.c:470:test_primask_is_restored_not_cleared:PASS
+tests/integration/test_app.c:471:test_delayed_processing_uses_reception_times:PASS
+tests/integration/test_app.c:472:test_gap_between_reception_times_drops_the_frame:PASS
+tests/integration/test_app.c:473:test_idle_timeout_drops_a_partial_frame:PASS
+tests/integration/test_app.c:474:test_byte_arriving_before_the_idle_snapshot_is_kept:PASS
+tests/integration/test_app.c:475:test_timeout_across_counter_rollover:PASS
+
+-----------------------
+20 Tests 0 Failures 0 Ignored 
+OK
+rm build/unit/test_dispatcher.exe build/unit/test_ring_buffer.exe build/unit/test_uart.exe build/unit/test_systick.exe build/unit/test_protocol.exe build/unit/test_crc16.exe build/unit/test_servo.exe build/unit/test_parser.exe
+exit 0

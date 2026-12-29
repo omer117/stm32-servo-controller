@@ -1,5 +1,8 @@
 # Stage 7: system integration - validation status
 
+> Status before any hardware test. For current results see the
+> [final validation report](final_validation_report.md).
+
 Date: 2026-12-29. Tasks t37 and the software part of t38. Branch `stage7-integration`,
 software-validated checkpoint, implementation not finally approved. **Host and static results only: nothing was flashed or run on the board. The
 integrated system is not physically validated.**

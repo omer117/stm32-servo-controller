@@ -4,6 +4,8 @@ Date: 2026-12-29. Board: NUCLEO-F446RE on its ST-LINK USB cable (virtual COM por
 
 Firmware: built from commit `316666a`, ELF SHA-256 `53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678`, flash compared against the ELF with `compare-sections`. No firmware source was changed in this phase. The working tree also holds the uncommitted host-side fixes listed below, so reports say "dirty".
 
+The robustness checks of phase C were run here; see the [final validation report](final_validation_report.md).
+
 ## Results
 
 | Set | Verdict | Evidence |

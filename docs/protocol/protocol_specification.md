@@ -6,9 +6,9 @@ STM32 Bare-Metal Servo Controller, Stages 6 and 7.
 |---|---|
 | Specification version | 1.0 (REQ-PROTO-103..111 added for stage 7) |
 | Document status | Approved |
-| Implementation status | **Integrated with the UART, servo and time base; host-tested only.** Not run on the board. See [section 11](#11-implementation-status). |
+| Implementation status | **Implemented and validated on the board, with open items.** See [section 11](#11-implementation-status). |
 | Date | 2026-12-28 |
-| Last change | 2026-12-29: dispatcher and serializer implemented; added REQ-PROTO-100..102, TC-PROTO-028..031 and section 8.1. Stage 7: added section 5.2, REQ-PROTO-103..111, TC-PROTO-032..042; resolved the t34 item |
+| Last change | 2026-12-29: dispatcher and serializer implemented; added REQ-PROTO-100..102, TC-PROTO-028..031 and section 8.1. Stage 7: added section 5.2, REQ-PROTO-103..111, TC-PROTO-032..042; resolved the t34 item. Final validation: test and implementation status updated, no requirement changed |
 
 "SHALL" marks a requirement. Text without a `REQ-PROTO` ID is explanation. Decisions and remaining open items are listed in [section 10](#10-decisions-open-items-and-assumptions). Anything still open is not part of the requirements.
 
@@ -369,7 +369,7 @@ The diagram shows the data flow. In code the dispatcher does not call the servo 
 
 ## 9. Preliminary validation test matrix
 
-Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_dispatcher.md) and the [parser report](../validation/stage6_parser.md)). Host results: TC-PROTO-001..014, 020..022 and 027..031 PASS. TC-PROTO-025 is PARTIAL (dropped-byte wrap covered; the UART error counter wrap is not). TC-PROTO-024 PASS since stage 7 (`test_uart.c`). All HW tests (015..019, 023, 026) are NOT RUN. "Host" means a host-based test, "HW" means on the board.
+Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_dispatcher.md) and the [parser report](../validation/stage6_parser.md)). Host results: TC-PROTO-001..014, 020..022 and 027..031 PASS. TC-PROTO-025 is PARTIAL (dropped-byte wrap covered; the UART error counter wrap is not). TC-PROTO-024 PASS since stage 7 (`test_uart.c`). HW tests 015..019, 023 and 026 PASS on the board; 026 used the proposed recovery procedure (OQ-08). Results and traceability: [final validation report](../validation/final_validation_report.md). "Host" means a host-based test, "HW" means on the board.
 
 | Test ID | Level | Stimulus | Expected result | Requirements |
 |---|---|---|---|---|
@@ -460,14 +460,14 @@ Assumptions made while writing this document:
 
 ## 11. Implementation status
 
-State on 2026-12-29, branch `stage7-integration`. Details: [stage 7 report](../validation/stage7_integration.md).
+State on 2026-12-29. Details: [final validation report](../validation/final_validation_report.md).
 
 | Item | Status |
 |---|---|
-| USART2 configuration, 115200 8N1 | Implemented. Register tests TC-011..019 passed on an earlier image ([stage 5 report](../validation/stage5_uart_interrupts.md)). |
-| RX interrupt to ring buffer, error counter and accessor | Implemented and host-tested. Not run on hardware. |
-| Application layer, time base, loss recovery, blocking TX | Implemented and host-tested. Not run on hardware. |
-| Servo PWM | Start-up now loads the 135 degree pulse first. Not re-measured on hardware. |
-| Host protocol tool | Implemented (`tools/hostproto/`), checked against a firmware simulator only. |
-| Hardware test runner | `tests/hardware/run_protocol_tests.py`, see the [test plan](../validation/stage7_hardware_test_plan.md). Not run on the board. |
-| Tests TC-PROTO-001..042 | See the status notes in section 9. All hardware tests are NOT RUN. |
+| USART2 configuration, 115200 8N1 | Implemented. TC-011..019 PASS on the board. |
+| RX interrupt to ring buffer, error counter and accessor | Implemented. Overrun verified on the board; framing, parity and noise errors on the host only. |
+| Application layer, time base, loss recovery, blocking TX | Implemented. Exercised on the board; the race conditions of section 5.2 are verified on the host only. |
+| Servo PWM | Pulse widths and frequency PASS on the board. The first pulse after reset (TC-PROTO-042) is NOT RUN. |
+| Host protocol tool | Implemented (`tools/hostproto/`), used on the board. |
+| Hardware test runner | `tests/hardware/run_protocol_tests.py`, see the [test plan](../validation/stage7_hardware_test_plan.md). Used on the board. |
+| Tests TC-PROTO-001..042 | See the status notes in section 9. |
