@@ -1,0 +1,206 @@
+{
+  "timestamp_utc": "20261229T151824Z",
+  "simulated": false,
+  "environment": {
+    "git_rev": "2b431f1",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw, D0 = PA6",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "flash identical to ELF (gdb compare-sections)"
+  },
+  "target": "board, serial COM3",
+  "tests": [
+    {
+      "id": "TC-PROTO-015",
+      "title": "SET_LIMITS does not move the servo",
+      "requirements": "083",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse before SET_LIMITS",
+          "expected": "1500 +/- 23.1 us",
+          "actual": "1502.9 us",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse after SET_LIMITS",
+          "expected": "1500 +/- 23.1 us",
+          "actual": "1502.7 us",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "TC-PROTO-017",
+      "title": "SET_ANGLE drives the PWM",
+      "requirements": "040, 042",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE 45 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at 45",
+          "expected": "1250 +/- 19.4 us",
+          "actual": "1252.4 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 90 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at 90",
+          "expected": "1500 +/- 23.1 us",
+          "actual": "1502.6 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 135 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at 135",
+          "expected": "1750 +/- 26.9 us",
+          "actual": "1752.8 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 200 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "pulse after rejection",
+          "expected": "1750 +/- 26.9 us",
+          "actual": "1753.0 us",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "TC-PROTO-042",
+      "title": "First PWM pulse after reset",
+      "requirements": "110",
+      "equipment": "analyzer",
+      "verdict": "NOT RUN",
+      "reason": "the reset was not visible in the capture",
+      "checks": []
+    },
+    {
+      "id": "HW-7-10",
+      "title": "Limits and rejected requests leave the PWM unchanged",
+      "requirements": "041, 081, 082, 090, 093, 094",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE 90",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 60..120",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 60 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at limit 60",
+          "expected": "1333 +/- 20.6 us",
+          "actual": "1334.9 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 120 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at limit 120",
+          "expected": "1666 +/- 25.7 us",
+          "actual": "1669.1 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 59 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 121 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 200 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 130..150 status",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE with 2 bytes status",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "name": "corrupted SET_ANGLE times out",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "name": "pulse after all rejections",
+          "expected": "1666 +/- 25.7 us",
+          "actual": "1668.5 us",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

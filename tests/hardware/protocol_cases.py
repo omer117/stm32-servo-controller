@@ -355,6 +355,32 @@ def first_pulse(bench, checks):
                 abs(pulse - 1750) <= tolerance)
 
 
+@case("HW-7-10", "Limits and rejected requests leave the PWM unchanged", "041, 081, 082, 090, 093, 094",
+      "analyzer", "SET_LIMITS 60..120, both limits, then angles outside them, invalid limits, a wrong "
+      "length and a corrupted SET_ANGLE", "1333 and 1667 us at the limits; the pulse does not change "
+      "after any rejected request")
+def pwm_under_limits(bench, checks):
+    bench.require_analyzer()
+    bench.reset()
+    client = bench.client
+    checks.equal("SET_ANGLE 90", 0, client.set_angle(90))
+    checks.equal("SET_LIMITS 60..120", 0, client.set_limits(60, 120))
+    for angle, pulse in ((60, 1333), (120, 1666)):
+        checks.equal(f"SET_ANGLE {angle} status", 0, client.set_angle(angle))
+        measure_pulse(bench, checks, f"pulse at limit {angle}", pulse)
+    for angle in (59, 121, 200):
+        checks.equal(f"SET_ANGLE {angle} status", frames.STATUS_OUT_OF_RANGE, client.set_angle(angle))
+    checks.equal("SET_LIMITS 130..150 status", frames.STATUS_INVALID_STATE, client.set_limits(130, 150))
+    checks.equal("SET_ANGLE with 2 bytes status", frames.STATUS_INVALID_LENGTH,
+                 client.request(frames.CMD_SET_ANGLE, b"\x5a\x5a").status)
+    frame = bytearray(frames.encode(frames.CMD_SET_ANGLE, b"\x5a"))
+    frame[-1] ^= 0x01
+    checks.equal("corrupted SET_ANGLE times out", True,
+                 times_out(bench, frames.CMD_SET_ANGLE, bytes(frame)))
+    client.recover()
+    measure_pulse(bench, checks, "pulse after all rejections", 1666)
+
+
 # ---- Servo --------------------------------------------------------------------------------------
 @case("HW-7-08", "Servo motion", "040, 110", "servo",
       "Reset, then SET_ANGLE 45, 90, 135", "No jump at reset; the horn moves to each angle",

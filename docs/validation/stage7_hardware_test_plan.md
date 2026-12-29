@@ -54,6 +54,7 @@ reports to `build/protocol-sim/`.
 | TC-PROTO-015 | SET_LIMITS does not move the servo | 083 | analyzer | auto | SET_ANGLE 90, capture, SET_LIMITS 45..135, capture | 1500 us pulse in both captures |
 | TC-PROTO-017 | SET_ANGLE drives the PWM | 040, 042 | analyzer | auto | SET_ANGLE 45, 90, 135, then the out of range value 200 | Pulse 1250, 1500, 1750 us; unchanged after the rejection |
 | TC-PROTO-042 | First PWM pulse after reset | 110 | analyzer | auto | Capture PA6 while the controller is reset | The first pulse is 1750 us |
+| HW-7-10 | Limits and rejected requests leave the PWM unchanged | 041, 081, 082, 090, 093, 094 | analyzer | auto | SET_LIMITS 60..120, both limits, then angles outside them, invalid limits, a wrong length and a corrupted SET_ANGLE | 1333 and 1667 us at the limits; the pulse does not change after any rejected request |
 | HW-7-08 | Servo motion | 040, 110 | servo | manual | Reset, then SET_ANGLE 45, 90, 135 | No jump at reset; the horn moves to each angle |
 
 Verdicts: PASS, FAIL, NOT RUN (an infrastructure problem or missing equipment), and SIM-PASS or

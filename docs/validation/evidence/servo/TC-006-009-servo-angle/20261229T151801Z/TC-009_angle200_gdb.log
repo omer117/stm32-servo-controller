@@ -1,0 +1,19 @@
+0x08000d1c in ring_buffer_is_empty (rb=0x20000000 <app>) at firmware/drivers/ring_buffer.c:9
+9	bool ring_buffer_is_empty(const RingBuffer *rb) { return rb->head == rb->tail; }
+@@CCR1_before=1350
+Note: automatically using hardware breakpoints for read-only addresses.
+@@CR1=129
+@@CCER=1
+@@PSC=15
+@@ARR=19999
+@@CCR1_after=2000
+[Inferior 1 (Remote target) detached]
+
+--- stderr ---
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+

@@ -1,0 +1,19 @@
+discard_if_lost (context=0x20000000 <app>) at firmware/src/app.c:51
+51	    const uint32_t errors = context->deps.uart_errors();
+@@CCR1_before=1000
+Note: automatically using hardware breakpoints for read-only addresses.
+@@CR1=129
+@@CCER=1
+@@PSC=15
+@@ARR=19999
+@@CCR1_after=2000
+[Inferior 1 (Remote target) detached]
+
+--- stderr ---
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+

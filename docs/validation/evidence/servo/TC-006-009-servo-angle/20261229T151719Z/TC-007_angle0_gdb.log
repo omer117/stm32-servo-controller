@@ -1,0 +1,19 @@
+0x08000bfa in uart_get_error_count () at firmware/drivers/uart.c:96
+96	uint32_t uart_get_error_count(void) { return uart_error_count; }
+@@CCR1_before=1750
+Note: automatically using hardware breakpoints for read-only addresses.
+@@CR1=129
+@@CCER=1
+@@PSC=15
+@@ARR=19999
+@@CCR1_after=1000
+[Inferior 1 (Remote target) detached]
+
+--- stderr ---
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
