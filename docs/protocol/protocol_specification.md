@@ -448,7 +448,7 @@ REQ-PROTO-005 and REQ-PROTO-014 are also checked by review. REQ-PROTO-074 is che
 
 | ID | Item | Affects |
 |---|---|---|
-| OQ-08 (details) | What does the host's recovery step consist of? To be defined later. | host tool, TC-PROTO-026 |
+| OQ-08 (details) | What does the host's recovery step consist of? Proposed, not approved: see the [test plan](../validation/stage7_hardware_test_plan.md). | host tool, TC-PROTO-026 |
 
 ### 10.3 Assumptions
 
@@ -468,5 +468,6 @@ State on 2026-12-29, branch `stage7-integration`. Details: [stage 7 report](../v
 | RX interrupt to ring buffer, error counter and accessor | Implemented and host-tested. Not run on hardware. |
 | Application layer, time base, loss recovery, blocking TX | Implemented and host-tested. Not run on hardware. |
 | Servo PWM | Start-up now loads the 135 degree pulse first. Not re-measured on hardware. |
-| Host protocol tool | **Not implemented.** |
+| Host protocol tool | Implemented (`tools/hostproto/`), checked against a firmware simulator only. |
+| Hardware test runner | `tests/hardware/run_protocol_tests.py`, see the [test plan](../validation/stage7_hardware_test_plan.md). Not run on the board. |
 | Tests TC-PROTO-001..042 | See the status notes in section 9. All hardware tests are NOT RUN. |

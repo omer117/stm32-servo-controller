@@ -8,6 +8,7 @@ python tests/hardware/run_servo_angle_tests.py --only TC-007 --start-openocd
 python tests/hardware/run_servo_angle_tests.py --analyze-only docs/validation/evidence/servo/TC-006-009-servo-angle/<run>
 python tests/hardware/run_uart_tests.py                   # TC-011..TC-019 USART2 register configuration (GDB only)
 python tests/hardware/run_uart_irq_tests.py [--serial COM3] # TC-020..TC-024 interrupt RX + error handling (needs the ST-LINK COM port)
+python tests/hardware/run_protocol_tests.py --sim         # stage 7 cases against the firmware simulator
 python -m pytest tests/unit -q                            # library self-tests, no hardware
 ```
 

@@ -225,4 +225,5 @@ All **NOT RUN**.
 | HW-7-06 | Stack high-water mark against the 356 B estimate |
 | HW-7-07 | Button and LED (EXTI13) still work |
 
-TC-PROTO-015..019, 023, 026 and HW-7-02..05 need a host protocol script, which is not written.
+The host tool and runner for these tests were added after this checkpoint: see the
+[hardware test plan](stage7_hardware_test_plan.md), which also lists HW-7-08 (servo motion).
