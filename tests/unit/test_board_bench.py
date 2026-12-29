@@ -185,3 +185,8 @@ def test_pulse_capture_measures_d0(tmp_path):
 
     pulse, tolerance = bench(tmp_path, FakeGdb(), capture=capture).capture_pulse_us(1500)
     assert pulse == pytest.approx(1500, abs=1) and 0 < tolerance < 30
+
+
+def test_the_report_records_that_the_image_was_checked(tmp_path):
+    with bench(tmp_path, FakeGdb(), describe=lambda elf: {"image_check": "not run"}) as b:
+        assert b.environment["image_check"].startswith("flash identical to ELF")

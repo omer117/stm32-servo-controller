@@ -7,6 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from tools.hostproto.transport import SerialTransport            # noqa: E402
 from tools.hostproto import cli, frames                                     # noqa: E402
 from tools.hostproto.client import (BadResponse, HostClient,                # noqa: E402
                                     RecoveryRequired, ResponseTimeout)
@@ -183,3 +184,48 @@ def test_cli_exit_codes(argv, replies, code, capsys):
 def test_cli_rejects_out_of_byte_range():
     with pytest.raises(SystemExit):
         cli.run(["set-angle", "256"], transport=FakeTransport())
+
+
+# ---- SerialTransport -----------------------------------------------------------------------------
+class VcpLikeSerial:
+    """pyserial as seen on the ST-LINK virtual COM port: every assignment to ``timeout`` reconfigures
+    the port (SetCommState -> SET_LINE_CODING) and the bytes then in flight are lost."""
+
+    def __init__(self, reply: bytes):
+        self._reply, self._pending, self._timeout = reply, b"", 0
+
+    @property
+    def timeout(self):
+        return self._timeout
+
+    @timeout.setter
+    def timeout(self, value):
+        self._timeout, self._pending = value, b""
+
+    @property
+    def in_waiting(self):
+        return len(self._pending)
+
+    def write(self, data):
+        self._pending = self._reply
+
+    def flush(self):
+        pass
+
+    def read(self, size=1):
+        chunk, self._pending = self._pending[:size], self._pending[size:]
+        return chunk
+
+
+def test_serial_transport_does_not_reconfigure_the_port_while_a_reply_is_in_flight():
+    reply = bytes.fromhex("aa5501830067b5")
+    transport = SerialTransport(serial_object=VcpLikeSerial(reply))
+    transport.write(b"request")
+    assert transport.read(0.2) == reply
+
+
+def test_serial_transport_read_returns_empty_after_the_timeout():
+    transport = SerialTransport(serial_object=VcpLikeSerial(b""))
+    started = transport.now()
+    assert transport.read(0.03) == b""
+    assert 0.03 <= transport.now() - started < 0.5

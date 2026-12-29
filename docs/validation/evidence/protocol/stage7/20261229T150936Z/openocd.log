@@ -1,0 +1,160 @@
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : The selected transport took over low-level target control. The results might differ compared to plain JTAG/SWD
+srst_only separate srst_nogate srst_open_drain connect_deassert_srst
+
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : clock speed 2000 kHz
+Info : STLINK V2J33M25 (API v2) VID:PID 0483:374B
+Info : Target voltage: 3.238345
+Info : [stm32f4x.cpu] Cortex-M4 r0p1 processor detected
+Info : [stm32f4x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : starting gdb server for stm32f4x.cpu on 3333
+Info : Listening on port 3333 for gdb connections
+Info : accepting 'gdb' connection on tcp/3333
+Error: attempted 'gdb' connection rejected
+Info : accepting 'gdb' connection on tcp/3333
+Error: attempted 'gdb' connection rejected
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x080006a8 msp: 0x2001ff90
+Info : device id = 0x10006421
+Info : flash size = 512 KiB
+Info : flash size = 512 bytes
+Warn : Prefer GDB command "target extended-remote :3333" instead of "target remote :3333"
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000bfc msp: 0x2001ff9c
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x080006b8 msp: 0x2001ff90
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000594 msp: 0x2001ffc0
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Handler SysTick
+xPSR: 0x0100000f pc: 0x0800067a msp: 0x2001ff9c
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x080004c2 msp: 0x2001ffa0
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x0800104c msp: 0x2001ff90
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000bf6 msp: 0x2001ff9c
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x21000000 pc: 0x0800058a msp: 0x2001ffc0
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x21000000 pc: 0x0800052a msp: 0x2001ffb8
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x21000000 pc: 0x08000568 msp: 0x2001ffa0
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x21000000 pc: 0x0800043e msp: 0x2001ffa0
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000eba msp: 0x2001ff88
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000e36 msp: 0x2001ff80
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000552 msp: 0x2001ffa0
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x08000480 msp: 0x2001ffa0
+Info : dropped 'gdb' connection
+Info : accepting 'tcl' connection on tcp/6666
+0x20000218: 00000c66 
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+0x20000218: 00003369 
+
+Info : dropped 'tcl' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000460 msp: 0x2001ffa0
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x08000488 msp: 0x2001ffa0
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x080006c8 msp: 0x20020000
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000596 msp: 0x2001ffc0
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x080005a4 msp: 0x2001ffc0
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08000e44 msp: 0x2001ff80
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Warn : target not halted
+Info : dropped 'gdb' connection

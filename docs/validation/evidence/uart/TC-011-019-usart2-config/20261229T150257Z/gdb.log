@@ -1,0 +1,41 @@
+discard_if_lost (context=0x20000000 <app>) at firmware/src/app.c:52
+52	    const bool lost = dropped != context->seen_dropped || errors != context->seen_uart_errors;
+Loading section .isr_vector, size 0x1c4 lma 0x8000000
+Loading section .text, size 0x14c0 lma 0x80001c4
+Start address 0x080006c8, load size 5764
+Transfer rate: 6 KB/sec, 2882 bytes/write.
+Section .isr_vector, range 0x8000000 -- 0x80001c4: matched.
+Section .text, range 0x80001c4 -- 0x8001684: matched.
+Temporary breakpoint 1 at 0x8000a6c: file firmware/drivers/uart.c, line 30.
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Temporary breakpoint 1, uart_init (usart=0x40004400, peripheral_clock=16000000, baud_rate=115200) at firmware/drivers/uart.c:30
+30	    usart->CR1 = 0U;
+main () at firmware/src/main.c:67
+67	    if (ready) {
+main + 154 in section .text
+@@reg_40004408=139
+@@reg_4000440c=8204
+@@reg_40004410=0
+@@reg_40004414=0
+@@reg_40020000=2818580640
+@@reg_40020020=33584896
+@@reg_40023840=131074
+[Inferior 1 (Remote target) detached]
+
+--- stderr ---
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
+Unable to match requested speed 2000 kHz, using 1800 kHz
+Unable to match requested speed 2000 kHz, using 1800 kHz
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x080006c8 msp: 0x20020000
+Unable to match requested speed 2000 kHz, using 1800 kHz
+Unable to match requested speed 2000 kHz, using 1800 kHz
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x080006c8 msp: 0x20020000

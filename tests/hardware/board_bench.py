@@ -117,7 +117,8 @@ class BoardBench:
             if self.transport is None:
                 from tools.hostproto.transport import SerialTransport
                 self.transport = self.client.transport = SerialTransport(self.serial_port)
-            self.environment = self._describe(self.elf)
+            self.environment = {**self._describe(self.elf),
+                                "image_check": "flash identical to ELF (gdb compare-sections)"}
         except BaseException:
             self.__exit__(None, None, None)
             raise

@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 
 BAUD_RATE = 115200
+POLL_S = 0.001
 
 
 class SerialTransport:
@@ -18,11 +19,16 @@ class SerialTransport:
         self.serial.flush()
 
     def read(self, timeout_s: float) -> bytes:
-        self.serial.timeout = max(timeout_s, 0)
-        first = self.serial.read(1)
-        if not first:
-            return b""
-        return first + self.serial.read(self.serial.in_waiting)
+        # Poll in_waiting and never touch serial.timeout: pyserial reconfigures the port on each
+        # assignment, and the ST-LINK virtual COM port then loses the bytes in flight.
+        end = time.monotonic() + timeout_s
+        while True:
+            waiting = self.serial.in_waiting
+            if waiting:
+                return self.serial.read(waiting)
+            if time.monotonic() >= end:
+                return b""
+            time.sleep(POLL_S)
 
     def reset_input(self) -> None:
         self.serial.reset_input_buffer()

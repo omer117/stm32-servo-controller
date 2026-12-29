@@ -125,7 +125,10 @@ def check_recovery(before: dict, after: dict) -> tuple[str, str]:
 
 
 def check_framing(before: dict, after_break: dict, after_recovery: dict) -> tuple[str, str]:
-    """INCONCLUSIVE when no error was counted: the BREAK may never have reached the pin."""
+    """INCONCLUSIVE when the fault was never injected: no error counted, or the target reset."""
+    if any(after_break[name] < before[name] for name in ("uart_rx_count", "uart_error_count")):
+        return "INCONCLUSIVE", ("the firmware counters went backwards: the BREAK reset the target (the "
+                                "ST-LINK pulses NRST), so no framing error reached USART2")
     errors = after_break["uart_error_count"] - before["uart_error_count"]
     if errors == 0:
         return "INCONCLUSIVE", ("no error counted after BREAK: the ST-LINK virtual COM port may not "
@@ -235,7 +238,8 @@ def markdown(run: dict) -> str:
         "## Limitations",
         "",
         "- Only the Overrun fault is injected in a proven way (IRQ38 masked through the debugger).",
-        "- PE and NF errors are not tested; FE depends on the USB-serial adapter forwarding a BREAK.",
+        "- PE and NF errors are not tested. FE is not tested either: the NUCLEO ST-LINK turns a serial "
+        "BREAK into a target reset, so TC-024 cannot inject it through the virtual COM port.",
         "- Four to five bytes per test: no load or continuous-reception test yet.",
     ]
     return "\n".join(lines) + "\n"

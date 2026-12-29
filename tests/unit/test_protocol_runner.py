@@ -21,7 +21,7 @@ from tools.hostproto import sim                                    # noqa: E402
 PLAN = ROOT / "docs" / "validation" / "stage7_hardware_test_plan.md"
 
 SIMULATABLE = {"TC-PROTO-016", "TC-PROTO-018", "TC-PROTO-019", "TC-PROTO-023", "TC-PROTO-026",
-               "HW-7-02", "HW-7-03", "HW-7-04", "HW-7-05"}
+               "HW-7-02", "HW-7-03", "HW-7-04", "HW-7-05", "HW-7-09"}
 BOARD_ONLY = {"TC-PROTO-015", "TC-PROTO-017", "TC-PROTO-042", "HW-7-01", "HW-7-06",
               "HW-7-07", "HW-7-08"}
 

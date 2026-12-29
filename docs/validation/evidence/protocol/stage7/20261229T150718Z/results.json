@@ -1,0 +1,506 @@
+{
+  "timestamp_utc": "20261229T150718Z",
+  "simulated": false,
+  "environment": {
+    "git_rev": "316666a",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw, D0 = PA6",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "not run"
+  },
+  "target": "board, serial COM3",
+  "tests": [
+    {
+      "id": "TC-PROTO-016",
+      "title": "Limits are not persistent",
+      "requirements": "084",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_LIMITS status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "limits before reset",
+          "expected": "(45, 150)",
+          "actual": "(45, 150)",
+          "passed": true
+        },
+        {
+          "name": "limits after reset",
+          "expected": "(0, 180)",
+          "actual": "(0, 180)",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "TC-PROTO-018",
+      "title": "Round trip of every command",
+      "requirements": "001, 003, 030..033",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "PING bytes",
+          "expected": "aa 55 01 83 00 67 b5",
+          "actual": "aa 55 01 83 00 67 b5",
+          "passed": true
+        },
+        {
+          "name": "PING latency",
+          "expected": "< 200 ms",
+          "actual": "3.3 ms",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE bytes",
+          "expected": "aa 55 02 82 00 87 fd dd",
+          "actual": "aa 55 02 82 00 87 fd dd",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE latency",
+          "expected": "< 200 ms",
+          "actual": "3.2 ms",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 90 bytes",
+          "expected": "aa 55 01 81 00 05 d3",
+          "actual": "aa 55 01 81 00 05 d3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 90 latency",
+          "expected": "< 200 ms",
+          "actual": "2.9 ms",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE bytes",
+          "expected": "aa 55 02 82 00 5a 2d c7",
+          "actual": "aa 55 02 82 00 5a 2d c7",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE latency",
+          "expected": "< 200 ms",
+          "actual": "3.1 ms",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 45..135 bytes",
+          "expected": "aa 55 01 85 00 c1 1f",
+          "actual": "aa 55 01 85 00 c1 1f",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 45..135 latency",
+          "expected": "< 200 ms",
+          "actual": "5.0 ms",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 150 bytes",
+          "expected": "aa 55 01 81 03 66 e3",
+          "actual": "aa 55 01 81 03 66 e3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 150 latency",
+          "expected": "< 200 ms",
+          "actual": "3.1 ms",
+          "passed": true
+        },
+        {
+          "name": "unknown 0x10 bytes",
+          "expected": "aa 55 01 90 01 66 f3",
+          "actual": "aa 55 01 90 01 66 f3",
+          "passed": true
+        },
+        {
+          "name": "unknown 0x10 latency",
+          "expected": "< 200 ms",
+          "actual": "2.2 ms",
+          "passed": true
+        },
+        {
+          "name": "GET_STATUS limits",
+          "expected": "(45, 135)",
+          "actual": "(45, 135)",
+          "passed": true
+        },
+        {
+          "name": "GET_STATUS counters",
+          "expected": "(0, 0)",
+          "actual": "(0, 0)",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "TC-PROTO-019",
+      "title": "Corrupted request",
+      "requirements": "002, 004, 090",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "request times out",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "name": "angle",
+          "expected": "135",
+          "actual": "135",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "TC-PROTO-023",
+      "title": "Counters are zero after reset",
+      "requirements": "071",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "counters before reset",
+          "expected": "both > 0",
+          "actual": "(41, 1)",
+          "passed": true
+        },
+        {
+          "name": "counters after reset",
+          "expected": "(0, 0)",
+          "actual": "(0, 0)",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "TC-PROTO-026",
+      "title": "Host recovery after a timeout",
+      "requirements": "003, 006, 096",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "half a frame times out",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "name": "request refused before recovery",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "name": "PING after recovery",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "angle unchanged",
+          "expected": "135",
+          "actual": "135",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-02",
+      "title": "UART error counting and recovery",
+      "requirements": "072, 105",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "PING after the error",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "UART error count increase",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "name": "angle",
+          "expected": "135",
+          "actual": "135",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-03",
+      "title": "Ring buffer overflow and recovery",
+      "requirements": "007, 070",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "responses",
+          "expected": "< 60",
+          "actual": "21",
+          "passed": true
+        },
+        {
+          "name": "dropped bytes",
+          "expected": "> 0",
+          "actual": "41",
+          "passed": true
+        },
+        {
+          "name": "PING",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-04",
+      "title": "Inter-byte timeout",
+      "requirements": "096, 103",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "split by 5 ms",
+          "expected": "aa 55 01 83 00 67 b5",
+          "actual": "aa 55 01 83 00 67 b5",
+          "passed": true
+        },
+        {
+          "name": "split by 100 ms",
+          "expected": "",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "name": "PING",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-05",
+      "title": "Continuous Stop-and-Wait traffic",
+      "requirements": "002, 003, 109",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "failed requests",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "worst latency",
+          "expected": "< 200 ms",
+          "actual": "5.9 ms",
+          "passed": true
+        },
+        {
+          "name": "counters",
+          "expected": "(0, 0)",
+          "actual": "(0, 0)",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-01",
+      "title": "SysTick period",
+      "requirements": "111",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "ticks per second",
+          "expected": "1000 +/- 15",
+          "actual": "998.7",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-06",
+      "title": "Stack high-water mark",
+      "requirements": "-",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "stack bytes used",
+          "expected": "<= 356",
+          "actual": "340",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-07",
+      "title": "Button and LED still work",
+      "requirements": "-",
+      "equipment": "nucleo",
+      "verdict": "NOT RUN",
+      "reason": "needs an operator: run with --manual",
+      "checks": []
+    },
+    {
+      "id": "HW-7-09",
+      "title": "Rejected requests and angle limits",
+      "requirements": "041, 042, 081, 082, 092..095",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE 90",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 60..120",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 60 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 120 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 59 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 121 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 181 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 255 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 100..90 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 0..181 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 60..100 status",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE without payload status",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE with 2 bytes status",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS with 1 byte status",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "name": "PING with 1 byte status",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "name": "unknown 0x7F status",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "name": "response ID 0x81 gets no answer",
+          "expected": "",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "name": "angle after rejections",
+          "expected": "120",
+          "actual": "120",
+          "passed": true
+        },
+        {
+          "name": "limits after rejections",
+          "expected": "(60, 120)",
+          "actual": "(60, 120)",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -286,6 +286,35 @@ def button_led(bench, checks):
                  bench.ask("Press the blue button B1. Did LD2 light up?"))
 
 
+@case("HW-7-09", "Rejected requests and angle limits", "041, 042, 081, 082, 092..095", "nucleo",
+      "SET_LIMITS 60..120; angles at and beyond both limits; invalid ranges, lengths and command IDs",
+      "Each rejection returns its specified status and leaves angle and limits unchanged")
+def rejections_and_limits(bench, checks):
+    bench.reset()
+    client = bench.client
+    out_of_range, bad_length = frames.STATUS_OUT_OF_RANGE, frames.STATUS_INVALID_LENGTH
+    checks.equal("SET_ANGLE 90", 0, client.set_angle(90))
+    checks.equal("SET_LIMITS 60..120", 0, client.set_limits(60, 120))
+    for angle, status in ((60, 0), (120, 0), (59, out_of_range), (121, out_of_range),
+                          (181, out_of_range), (255, out_of_range)):
+        checks.equal(f"SET_ANGLE {angle} status", status, client.set_angle(angle))
+    for low, high, status in ((100, 90, out_of_range), (0, 181, out_of_range),
+                              (60, 100, frames.STATUS_INVALID_STATE)):
+        checks.equal(f"SET_LIMITS {low}..{high} status", status, client.set_limits(low, high))
+    for name, command, payload in (("SET_ANGLE without payload", frames.CMD_SET_ANGLE, b""),
+                                   ("SET_ANGLE with 2 bytes", frames.CMD_SET_ANGLE, b"\x5a\x5a"),
+                                   ("SET_LIMITS with 1 byte", frames.CMD_SET_LIMITS, b"\x2d"),
+                                   ("PING with 1 byte", frames.CMD_PING, b"\x00")):
+        checks.equal(f"{name} status", bad_length, client.request(command, payload).status)
+    checks.equal("unknown 0x7F status", frames.STATUS_UNKNOWN_CMD, client.request(0x7F).status)
+    bench.transport.reset_input()
+    bench.transport.write(frames.encode(frames.CMD_SET_ANGLE | 0x80, b"\x46"))
+    checks.equal("response ID 0x81 gets no answer", "", client.collect(RESPONSE_LIMIT_S).hex(" "))
+    checks.equal("angle after rejections", 120, client.get_angle())
+    s = client.get_status()
+    checks.equal("limits after rejections", (60, 120), (s.min_angle, s.max_angle))
+
+
 # ---- Logic analyzer -----------------------------------------------------------------------------
 def measure_pulse(bench, checks, name, expected_us):
     pulse, tolerance = bench.capture_pulse_us(expected_us)
