@@ -1,0 +1,104 @@
+==========================================================
+            STM32 BARE-METAL SERVO CONTROLLER
+                  HARDWARE DEMONSTRATION
+==========================================================
+
+Target:       NUCLEO-F446RE / Cortex-M4
+Interface:    UART / 115200 baud
+Protocol:     Binary / CRC-16
+PWM Output:   TIM3_CH1 / PA6
+PWM capture:  ready
+START
+
+[01] PING
+     Response:        OK
+     Response time:   3.1 ms
+     Result:          PASS
+
+[02] SET ANGLE: 90 deg (neutral)
+     Response:        OK
+     Response time:   3.1 ms
+     Reported angle:  90 deg (controller state)
+     Expected pulse:  1500 us
+     Measured pulse:  1502.8 us
+     Measured freq.:  49.90 Hz
+     Result:          PASS
+
+[03] SET ANGLE: 45 deg (first movement)
+     Response:        OK
+     Response time:   3.5 ms
+     Reported angle:  45 deg (controller state)
+     Expected pulse:  1250 us
+     Measured pulse:  1253.2 us
+     Measured freq.:  49.87 Hz
+     Result:          PASS
+
+[04] SET ANGLE: 135 deg (opposite movement)
+     Response:        OK
+     Response time:   3.1 ms
+     Reported angle:  135 deg (controller state)
+     Expected pulse:  1750 us
+     Measured pulse:  1754.2 us
+     Measured freq.:  49.87 Hz
+     Result:          PASS
+
+[05] SET ANGLE: 90 deg (return to neutral)
+     Response:        OK
+     Response time:   3.5 ms
+     Reported angle:  90 deg (controller state)
+     Expected pulse:  1500 us
+     Measured pulse:  1502.3 us
+     Measured freq.:  49.92 Hz
+     Result:          PASS
+
+[06] SET LIMITS: 60 - 120 deg
+     Response:        OK
+     Response time:   3.4 ms
+     Result:          PASS
+
+[07] INVALID ANGLE REQUEST: 150 deg
+     Allowed range:   60 - 120 deg
+     Response:        REJECTED (OUT_OF_RANGE)
+     Response time:   2.7 ms
+     Angle unchanged: YES (90 deg, controller state)
+     Expected pulse:  1500 us
+     Measured pulse:  1504.0 us
+     Measured freq.:  49.87 Hz
+     PWM unchanged:   YES (1502.3 -> 1504.0 us)
+     Result:          PASS
+
+[08] SET ANGLE: 120 deg (within the new limits)
+     Response:        OK
+     Response time:   2.9 ms
+     Reported angle:  120 deg (controller state)
+     Expected pulse:  1666 us
+     Measured pulse:  1670.8 us
+     Measured freq.:  49.86 Hz
+     Result:          PASS
+
+[09] GET STATUS
+     Response:        OK
+     Current limits:  60 - 120 deg
+     Dropped bytes:   0
+     UART errors:     0
+     Result:          PASS
+
+[10] RESTORE: angle 90 deg, limits 0 - 180 deg
+     Response:        OK
+     Reported angle:  90 deg (controller state)
+     Current limits:  0 - 180 deg
+     Expected pulse:  1500 us
+     Measured pulse:  1504.0 us
+     Measured freq.:  49.86 Hz
+     Result:          PASS
+
+==========================================================
+                       DEMO SUMMARY
+==========================================================
+     Steps passed:    10 / 10
+     PWM captures:    7 / 7 measured
+     Slowest reply:   4.7 ms
+     Final state:     limits 0 - 180 deg restored, angle 90 deg
+     Servo movement:  visual observation, not measured
+     Overall:         PASS
+==========================================================

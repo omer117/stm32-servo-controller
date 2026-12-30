@@ -53,10 +53,13 @@ def measure(outdir: Path, name: str, expected_us: float) -> dict:
         if m.n_cycles < 4:
             error = f"no usable PWM ({m.state})"
             continue
-        tolerance = pwm.tolerance_budget(50.0, expected_us, capture.samplerate)["pulse_us"]
+        budget = pwm.tolerance_budget(50.0, expected_us, capture.samplerate)
+        tolerance = budget["pulse_us"]
         return {"pulse_us": round(float(m.high_us), 1), "tolerance_us": round(tolerance, 1),
+                "freq_hz": round(float(m.freq_hz), 2), "freq_tolerance_hz": round(budget["freq_hz"], 2),
                 "pwm": "PASS" if abs(m.high_us - expected_us) <= tolerance else "FAIL"}
-    return {"pulse_us": None, "tolerance_us": None, "pwm": f"NOT RUN ({error})"}
+    return {"pulse_us": None, "tolerance_us": None, "freq_hz": None, "freq_tolerance_hz": None,
+            "pwm": f"NOT RUN ({error})"}
 
 
 def main() -> int:

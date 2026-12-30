@@ -1,0 +1,323 @@
+{
+  "timestamp_utc": "20261229T162832Z",
+  "simulated": false,
+  "git_rev": "224e802",
+  "git_dirty": true,
+  "verdict": "PASS",
+  "stopped": null,
+  "cleanup": "limits 0 - 180 deg restored, angle 90 deg",
+  "original": {
+    "limits": [
+      0,
+      180
+    ],
+    "dropped": 0,
+    "uart_errors": 0,
+    "angle": 90
+  },
+  "preflight": {
+    "pulse_us": 1503.5,
+    "tolerance_us": 23.1,
+    "freq_hz": 49.88,
+    "freq_tolerance_hz": 0.76,
+    "pwm": "PASS"
+  },
+  "physical_movement": "not judged by this script; needs the operator's observation",
+  "flash_check": "not done: no debugger is attached while the servo is powered",
+  "steps": [
+    {
+      "step": 1,
+      "title": "PING",
+      "time_utc": "2026-12-29T16:28:32.547+00:00",
+      "result": "PASS"
+    },
+    {
+      "step": 2,
+      "title": "SET ANGLE: 90 deg (neutral)",
+      "time_utc": "2026-12-29T16:28:36.547+00:00",
+      "result": "PASS",
+      "pwm": {
+        "expected_us": 1500,
+        "pulse_us": 1502.8,
+        "tolerance_us": 23.1,
+        "freq_hz": 49.9,
+        "freq_tolerance_hz": 0.76,
+        "pwm": "PASS"
+      }
+    },
+    {
+      "step": 3,
+      "title": "SET ANGLE: 45 deg (first movement)",
+      "time_utc": "2026-12-29T16:28:43.547+00:00",
+      "result": "PASS",
+      "pwm": {
+        "expected_us": 1250,
+        "pulse_us": 1253.2,
+        "tolerance_us": 19.4,
+        "freq_hz": 49.87,
+        "freq_tolerance_hz": 0.76,
+        "pwm": "PASS"
+      }
+    },
+    {
+      "step": 4,
+      "title": "SET ANGLE: 135 deg (opposite movement)",
+      "time_utc": "2026-12-29T16:28:50.548+00:00",
+      "result": "PASS",
+      "pwm": {
+        "expected_us": 1750,
+        "pulse_us": 1754.2,
+        "tolerance_us": 26.9,
+        "freq_hz": 49.87,
+        "freq_tolerance_hz": 0.76,
+        "pwm": "PASS"
+      }
+    },
+    {
+      "step": 5,
+      "title": "SET ANGLE: 90 deg (return to neutral)",
+      "time_utc": "2026-12-29T16:28:57.548+00:00",
+      "result": "PASS",
+      "pwm": {
+        "expected_us": 1500,
+        "pulse_us": 1502.3,
+        "tolerance_us": 23.1,
+        "freq_hz": 49.92,
+        "freq_tolerance_hz": 0.76,
+        "pwm": "PASS"
+      }
+    },
+    {
+      "step": 6,
+      "title": "SET LIMITS: 60 - 120 deg",
+      "time_utc": "2026-12-29T16:29:04.549+00:00",
+      "result": "PASS"
+    },
+    {
+      "step": 7,
+      "title": "INVALID ANGLE REQUEST: 150 deg",
+      "time_utc": "2026-12-29T16:29:08.549+00:00",
+      "result": "PASS",
+      "pwm": {
+        "expected_us": 1500,
+        "pulse_us": 1504.0,
+        "tolerance_us": 23.1,
+        "freq_hz": 49.87,
+        "freq_tolerance_hz": 0.76,
+        "pwm": "PASS"
+      }
+    },
+    {
+      "step": 8,
+      "title": "SET ANGLE: 120 deg (within the new limits)",
+      "time_utc": "2026-12-29T16:29:17.550+00:00",
+      "result": "PASS",
+      "pwm": {
+        "expected_us": 1666,
+        "pulse_us": 1670.8,
+        "tolerance_us": 25.7,
+        "freq_hz": 49.86,
+        "freq_tolerance_hz": 0.76,
+        "pwm": "PASS"
+      }
+    },
+    {
+      "step": 9,
+      "title": "GET STATUS",
+      "time_utc": "2026-12-29T16:29:24.550+00:00",
+      "result": "PASS",
+      "status": {
+        "limits": [
+          60,
+          120
+        ],
+        "dropped": 0,
+        "uart_errors": 0
+      }
+    },
+    {
+      "step": 10,
+      "title": "RESTORE: angle 90 deg, limits 0 - 180 deg",
+      "time_utc": "2026-12-29T16:29:28.551+00:00",
+      "result": "PASS",
+      "pwm": {
+        "expected_us": 1500,
+        "pulse_us": 1504.0,
+        "tolerance_us": 23.1,
+        "freq_hz": 49.86,
+        "freq_tolerance_hz": 0.76,
+        "pwm": "PASS"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "time_utc": "2026-12-29T16:28:32.547+00:00",
+      "command": "PING",
+      "request": "aa 55 00 03 6c 2d",
+      "response": "aa 55 01 83 00 67 b5",
+      "latency_ms": 3.1,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:36.547+00:00",
+      "command": "SET_ANGLE 90",
+      "request": "aa 55 01 01 5a 22 33",
+      "response": "aa 55 01 81 00 05 d3",
+      "latency_ms": 3.1,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:37.551+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 5a 2d c7",
+      "latency_ms": 3.0,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:43.547+00:00",
+      "command": "SET_ANGLE 45",
+      "request": "aa 55 01 01 2d 52 3d",
+      "response": "aa 55 01 81 00 05 d3",
+      "latency_ms": 3.5,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:44.551+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 2d 5d c9",
+      "latency_ms": 3.3,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:50.548+00:00",
+      "command": "SET_ANGLE 135",
+      "request": "aa 55 01 01 87 f2 29",
+      "response": "aa 55 01 81 00 05 d3",
+      "latency_ms": 3.1,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:51.551+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 87 fd dd",
+      "latency_ms": 3.0,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:57.548+00:00",
+      "command": "SET_ANGLE 90",
+      "request": "aa 55 01 01 5a 22 33",
+      "response": "aa 55 01 81 00 05 d3",
+      "latency_ms": 3.5,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:28:58.552+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 5a 2d c7",
+      "latency_ms": 3.3,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:04.549+00:00",
+      "command": "SET_LIMITS 60 120",
+      "request": "aa 55 02 05 3c 78 3f 3d",
+      "response": "aa 55 01 85 00 c1 1f",
+      "latency_ms": 3.4,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:08.550+00:00",
+      "command": "SET_ANGLE 150",
+      "request": "aa 55 01 01 96 e2 2b",
+      "response": "aa 55 01 81 03 66 e3",
+      "latency_ms": 2.7,
+      "status": "OUT_OF_RANGE"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:09.553+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 5a 2d c7",
+      "latency_ms": 3.4,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:17.550+00:00",
+      "command": "SET_ANGLE 120",
+      "request": "aa 55 01 01 78 02 37",
+      "response": "aa 55 01 81 00 05 d3",
+      "latency_ms": 2.9,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:18.553+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 78 0d c3",
+      "latency_ms": 3.2,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:24.551+00:00",
+      "command": "GET_STATUS",
+      "request": "aa 55 00 04 8b 5d",
+      "response": "aa 55 0b 84 00 3c 78 00 00 00 00 00 00 00 00 47 83",
+      "latency_ms": 3.2,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:28.551+00:00",
+      "command": "GET_STATUS",
+      "request": "aa 55 00 04 8b 5d",
+      "response": "aa 55 0b 84 00 3c 78 00 00 00 00 00 00 00 00 47 83",
+      "latency_ms": 4.7,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:28.556+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 78 0d c3",
+      "latency_ms": 3.2,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:28.559+00:00",
+      "command": "SET_ANGLE 90",
+      "request": "aa 55 01 01 5a 22 33",
+      "response": "aa 55 01 81 00 05 d3",
+      "latency_ms": 3.5,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:28.562+00:00",
+      "command": "SET_LIMITS 0 180",
+      "request": "aa 55 02 05 00 b4 07 65",
+      "response": "aa 55 01 85 00 c1 1f",
+      "latency_ms": 3.1,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:28.566+00:00",
+      "command": "GET_STATUS",
+      "request": "aa 55 00 04 8b 5d",
+      "response": "aa 55 0b 84 00 00 b4 00 00 00 00 00 00 00 00 d9 9c",
+      "latency_ms": 4.7,
+      "status": "OK"
+    },
+    {
+      "time_utc": "2026-12-29T16:29:28.570+00:00",
+      "command": "GET_ANGLE",
+      "request": "aa 55 00 02 4d 3d",
+      "response": "aa 55 02 82 00 5a 2d c7",
+      "latency_ms": 3.3,
+      "status": "OK"
+    }
+  ]
+}
