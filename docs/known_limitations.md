@@ -23,7 +23,6 @@
 - The wrap-around of the UART error counter has no test (REQ-PROTO-073 is PARTIAL).
 - `run_servo_motion.py`, `load_fx2lafw.py` and `plot_servo_run.py` have no unit tests.
 - The hardware tools were used on one Windows PC with one board and one analyzer.
-- The host recovery procedure is implemented but awaits approval (OQ-08); see the [final report](validation/final_validation_report.md#8-decision-needed-oq-08-host-recovery-after-a-timeout).
 
 ## Future improvements
 
@@ -36,6 +35,5 @@ Hardware:
 
 Software:
 
-- Continuous integration for the firmware build and the host tests.
 - Watchdog, transmit timeout and a stack guard.
 - Unit tests for the remaining tools, and a test for the error counter wrap-around.

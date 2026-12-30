@@ -98,10 +98,9 @@ interrupt. It does not model CPU time, the PWM timer, USB latency, electrical er
 the start-up code or `critical.c`. A SIM-PASS shows that the test logic and the protocol behaviour
 agree, not that the board will pass.
 
-## Host recovery step (proposed, needs approval)
+## Host recovery step
 
-REQ-PROTO-006 requires a recovery step and leaves its content open (OQ-08). `HostClient.recover()`
-implements this proposal:
+REQ-PROTO-008 defines the recovery step, implemented by `HostClient.recover()`:
 
 1. Discard input until the line has been quiet for 250 ms (longer than the 200 ms response
    timeout, so a late response cannot be taken for the next one).

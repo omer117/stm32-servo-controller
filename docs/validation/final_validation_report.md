@@ -96,7 +96,7 @@ Requirements are defined in the [protocol specification](../protocol/protocol_sp
 | 002, 003 | `test_hostproto.py` | TC-PROTO-018, 019, HW-7-05 | HW | |
 | 004 | `test_hostproto.py` | TC-PROTO-019 | HW | The write count is checked on the host |
 | 005, 074 | | | Review | |
-| 006 | `test_hostproto.py` | TC-PROTO-026 | HW | For the **proposed** procedure, see section 8 |
+| 006, 008 | `test_hostproto.py` | TC-PROTO-026 | HW | A late response was tested on the host only |
 | 007 | TC-PROTO-027 | HW-7-03 | HW | |
 | 010, 011, 013, 020, 021, 022 | TC-PROTO-001, 002, 005, 006 | TC-PROTO-018 | HW | On hardware only through the exact frames exchanged |
 | 012 | TC-PROTO-003, 028 | | Host | |
@@ -174,9 +174,9 @@ Run on fresh clones of commit `d6d65b2`. Logs: [`evidence/software/20261229T1603
 
 The measured value is a lower bound for the true maximum, not proof of it. The linker script reserves no stack region and nothing detects an overflow.
 
-## 8. Decision needed: OQ-08, host recovery after a timeout
+## 8. Decision: OQ-08, host recovery after a timeout
 
-REQ-PROTO-006 requires a deliberate recovery step after a timeout but leaves its content open. The host tool implements this **proposal, which is not approved yet**:
+Approved by the project owner on 2026-12-30 and now REQ-PROTO-008. The host tool already implemented it:
 
 1. Refuse new requests.
 2. Discard input until the line has been quiet for 250 ms, for at most about 2 s.
@@ -190,8 +190,6 @@ The failed request is not repeated, because it may have been executed. The calle
 | No protocol or firmware change | Without sequence numbers, a response later than the quiet period could still be mistaken for a new one |
 
 Tested on hardware after a truncated request (TC-PROTO-026), a corrupted one (TC-PROTO-019) and an overflow (HW-7-03). A late response was tested on the host only.
-
-**Recommendation:** approve it as it is. If approved, move OQ-08 to the resolved questions and add the three steps to the specification as a requirement.
 
 ## 9. Second board session, 2026-12-30
 

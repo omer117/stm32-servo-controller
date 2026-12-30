@@ -3,8 +3,7 @@
 No retransmission (REQ-PROTO-004). After a timeout or an unexpected response
 the client refuses further requests until recover() succeeds (REQ-PROTO-006).
 
-The recovery step is a PROPOSED procedure, open item OQ-08 of the
-specification:
+The recovery step (REQ-PROTO-008):
   1. read and discard until the line has been quiet for QUIET_S (longer than the
      response timeout, so a late response cannot be taken for the next one, and
      longer than the device's 20 ms inter-byte timeout),

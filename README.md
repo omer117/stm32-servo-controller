@@ -2,7 +2,9 @@
 
 A servo controller for the STM32F446RE written at register level, without HAL, CMSIS or a C library. A PC sends commands over a CRC-protected binary protocol; the firmware checks them and drives the servo with hardware PWM. The project includes its own protocol tool, a hardware-in-the-loop test setup and traceable validation evidence.
 
-**Status: MVP v1.0, release candidate.** End-to-end operation is demonstrated on real hardware: UART commands, PWM measured with a logic analyzer, and visually confirmed servo movement.
+https://github.com/user-attachments/assets/1f1b0496-af33-44e4-9a02-eb9645fcb245
+
+**Status: MVP v1.0.** End-to-end operation is demonstrated on real hardware: UART commands, PWM measured with a logic analyzer, and visually confirmed servo movement.
 
 | Result | |
 |---|---|
@@ -24,22 +26,7 @@ A servo controller for the STM32F446RE written at register level, without HAL, C
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    PC["PC<br/>tools/hostproto"] <-->|"USB, ST-LINK<br/>virtual COM port"| U["USART2<br/>115200 8N1"]
-    subgraph MCU["STM32F446RE"]
-        U -->|RX interrupt| RB["Ring buffer<br/>byte + time"]
-        T["SysTick 1 ms"] -.-> RB
-        RB --> P["Parser<br/>+ CRC-16"]
-        P --> D["Dispatcher<br/>limits, state"]
-        D --> S["Servo driver"]
-        S --> TIM["TIM3 CH1<br/>50 Hz PWM"]
-        D --> SER["Serializer"]
-        SER -->|blocking TX| U
-    end
-    TIM -->|PA6| SV["SG90 servo"]
-    TIM -.->|PA6| LA["Logic analyzer<br/>(tests only)"]
-```
+![Firmware architecture](docs/images/architecture.svg)
 
 The interrupt only stores bytes. Everything from the parser on runs in the main loop (`app_poll()`). The protocol core and the application layer do not touch registers, so the same source files run in the PC tests.
 
@@ -167,6 +154,8 @@ The operator confirmed the movement by eye when the same sequence was run a minu
 | Simulator | Hardware test cases against the firmware compiled for the PC | [tests/hardware/sim](tests/hardware/sim/) |
 | Hardware in the loop | Board driven over UART and GDB, PA6 measured with the analyzer | [tests/hardware](tests/hardware/), [tools/hwtest](tools/hwtest/) |
 
+GitHub Actions builds the firmware and runs the PC tests, the sanitizers and the simulator on every pull request ([workflow](.github/workflows/ci.yml)). Hardware tests run only by hand.
+
 Hardware runs save their raw captures, logs and verdicts, including the failed ones. A test that could not run is never counted as a pass.
 
 Running on the real board found defects that the PC tests had missed, all of them in the test tools. The clearest one: changing the serial timeout while a response was arriving made the ST-LINK port lose bytes, leaving 3 of 50 replies complete. It is fixed and has a regression test.
@@ -199,7 +188,6 @@ Full list: [known limitations and future improvements](docs/known_limitations.md
 ## Next steps
 
 - Pull-down resistor on PA6, then validate start-up behaviour.
-- Continuous integration for the PC tests.
 - Watchdog and a stack guard.
 - Position measurement and tests under load.
 

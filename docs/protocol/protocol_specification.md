@@ -4,11 +4,11 @@ STM32 Bare-Metal Servo Controller, Stages 6 and 7.
 
 | Item | Value |
 |---|---|
-| Specification version | 1.0 (REQ-PROTO-103..111 added for stage 7) |
+| Specification version | 1.0 (REQ-PROTO-103..111 added for stage 7, REQ-PROTO-008 for the host recovery step) |
 | Document status | Approved |
 | Implementation status | **Implemented and validated on the board, with open items.** See [section 11](#11-implementation-status). |
 | Date | 2026-12-28 |
-| Last change | 2026-12-29: dispatcher and serializer implemented; added REQ-PROTO-100..102, TC-PROTO-028..031 and section 8.1. Stage 7: added section 5.2, REQ-PROTO-103..111, TC-PROTO-032..042; resolved the t34 item. Final validation: test and implementation status updated, no requirement changed |
+| Last change | 2026-12-29: dispatcher and serializer implemented; added REQ-PROTO-100..102, TC-PROTO-028..031 and section 8.1. Stage 7: added section 5.2, REQ-PROTO-103..111, TC-PROTO-032..042; resolved the t34 item. Final validation: test and implementation status updated, no requirement changed. 2026-12-30: OQ-08 approved, REQ-PROTO-008 added |
 
 "SHALL" marks a requirement. Text without a `REQ-PROTO` ID is explanation. Decisions and remaining open items are listed in [section 10](#10-decisions-open-items-and-assumptions). Anything still open is not part of the requirements.
 
@@ -23,10 +23,11 @@ STM32 Bare-Metal Servo Controller, Stages 6 and 7.
 | REQ-PROTO-005 | v1.0 SHALL NOT use sequence numbers. |
 | REQ-PROTO-006 | After a response timeout, the host SHALL perform a deliberate recovery step before it resumes sending requests. |
 | REQ-PROTO-007 | The device SHALL process valid packets even if the host does not follow Stop-and-Wait. Loss of information SHALL be handled by the recovery mechanism of section 5.2. |
+| REQ-PROTO-008 | The recovery step of REQ-PROTO-006 SHALL be: (1) refuse new requests; (2) discard input until the line has been quiet for 250 ms, for at most about 2 s; (3) send one PING and require STATUS_OK, otherwise stay blocked. The failed request SHALL NOT be repeated. |
 
 A 38-byte frame takes about 3.3 ms at 115200 8N1 (10 bits per byte), so the timeout is far longer than the wire time of a request and its response.
 
-Without sequence numbers, a late response could otherwise be matched to a later request with the same ID. The implementation of the recovery step in REQ-PROTO-006 will be defined later.
+Without sequence numbers, a late response could otherwise be matched to a later request with the same ID. The quiet time of REQ-PROTO-008 is longer than the 200 ms response timeout and the 20 ms inter-byte timeout, so an old response or a partial frame is gone before the PING. A response later than that could still be mistaken for a new one. Whether the failed request was executed is unknown; the host can ask with GET_ANGLE or GET_STATUS.
 
 ## 2. Packet format
 
@@ -369,7 +370,7 @@ The diagram shows the data flow. In code the dispatcher does not call the servo 
 
 ## 9. Preliminary validation test matrix
 
-Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_dispatcher.md) and the [parser report](../validation/stage6_parser.md)). Host results: TC-PROTO-001..014, 020..022 and 027..031 PASS. TC-PROTO-025 is PARTIAL (dropped-byte wrap covered; the UART error counter wrap is not). TC-PROTO-024 PASS since stage 7 (`test_uart.c`). HW tests 015..019, 023 and 026 PASS on the board; 026 used the proposed recovery procedure (OQ-08). Results and traceability: [final validation report](../validation/final_validation_report.md). "Host" means a host-based test, "HW" means on the board.
+Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_dispatcher.md) and the [parser report](../validation/stage6_parser.md)). Host results: TC-PROTO-001..014, 020..022 and 027..031 PASS. TC-PROTO-025 is PARTIAL (dropped-byte wrap covered; the UART error counter wrap is not). TC-PROTO-024 PASS since stage 7 (`test_uart.c`). HW tests 015..019, 023 and 026 PASS on the board; 026 used the recovery procedure now approved as REQ-PROTO-008. Results and traceability: [final validation report](../validation/final_validation_report.md). "Host" means a host-based test, "HW" means on the board.
 
 | Test ID | Level | Stimulus | Expected result | Requirements |
 |---|---|---|---|---|
@@ -398,7 +399,7 @@ Status on 2026-12-29 (details in the [dispatcher report](../validation/stage6_di
 | TC-PROTO-023 | HW | Make the counters non-zero, reset, GET_STATUS | Both counters are 0 | 071 |
 | TC-PROTO-024 | Host | One simulated UART interrupt with several error flags set | UART error count increases by exactly 1 | 072 |
 | TC-PROTO-025 | Host | Each counter preset to `0xFFFFFFFF`, then one more event | Counter reads 0 | 073 |
-| TC-PROTO-026 | HW | Force a response timeout in the host tool | No further request is sent before the recovery step (procedure to be defined) | 003, 006 |
+| TC-PROTO-026 | HW | Force a response timeout in the host tool | No further request is sent before the recovery step of REQ-PROTO-008 | 003, 006, 008 |
 | TC-PROTO-027 | Host | Two valid packets back to back without waiting for a response | Both processed in order (overflow cases: after t34) | 007 |
 | TC-PROTO-028 | Host | Serializer: payload 0, 1, 32; exact and short capacity; length above 32; NULL | Exact frame, or 0 with the buffer unchanged | 012, 014, 022, 100 |
 | TC-PROTO-029 | Host | Initialize without the servo command or without diagnostics | Initialization fails; requests produce no response | 101 |
@@ -434,7 +435,7 @@ REQ-PROTO-005 and REQ-PROTO-014 are also checked by review. REQ-PROTO-074 is che
 | OQ-03 | The case in OQ-02 is the STATUS_INVALID_STATE trigger in v1.0. | 082 |
 | OQ-04 | The initial requested angle, as reported, is 135 degrees. | 051 |
 | OQ-05 | An illegal packet length is rejected without a response. | 091 |
-| OQ-08 | After a timeout, a deliberate recovery step is required before requests resume. Implementation details: see 10.2. | 006 |
+| OQ-08 | After a timeout, a deliberate recovery step is required before requests resume. The step is quiet line, then PING (approved 2026-12-30). | 006, 008 |
 | OQ-09 | Incoming packets with Command ID bit 7 set are ignored. | 095 |
 | OQ-10 | Counters reset on controller reset, the existing UART error counter semantics are kept, and natural `uint32_t` wrap-around is allowed. | 071, 072, 073 |
 | OQ-11 | No additional diagnostic counters in v1.0. | 074 |
@@ -446,9 +447,7 @@ REQ-PROTO-005 and REQ-PROTO-014 are also checked by review. REQ-PROTO-074 is che
 
 ### 10.2 Open items
 
-| ID | Item | Affects |
-|---|---|---|
-| OQ-08 (details) | What does the host's recovery step consist of? Proposed, not approved: see the [test plan](../validation/stage7_hardware_test_plan.md). | host tool, TC-PROTO-026 |
+None.
 
 ### 10.3 Assumptions
 
