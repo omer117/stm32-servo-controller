@@ -1,0 +1,20 @@
+TC-PROTO-016  SIM-PASS  Limits are not persistent
+TC-PROTO-018  SIM-PASS  Round trip of every command
+TC-PROTO-019  SIM-PASS  Corrupted request
+TC-PROTO-023  SIM-PASS  Counters are zero after reset
+TC-PROTO-026  SIM-PASS  Host recovery after a timeout
+HW-7-02       SIM-PASS  UART error counting and recovery
+HW-7-03       SIM-PASS  Ring buffer overflow and recovery
+HW-7-04       SIM-PASS  Inter-byte timeout
+HW-7-05       SIM-PASS  Continuous Stop-and-Wait traffic
+HW-7-01       NOT RUN   SysTick period  (needs the board; not simulated)
+HW-7-06       NOT RUN   Stack high-water mark  (needs the board; not simulated)
+HW-7-07       NOT RUN   Button and LED still work  (needs the board; not simulated)
+HW-7-09       SIM-PASS  Rejected requests and angle limits
+TC-PROTO-015  NOT RUN   SET_LIMITS does not move the servo  (needs the board; not simulated)
+TC-PROTO-017  NOT RUN   SET_ANGLE drives the PWM  (needs the board; not simulated)
+TC-PROTO-042  NOT RUN   First PWM pulse after reset  (needs the board; not simulated)
+HW-7-10       NOT RUN   Limits and rejected requests leave the PWM unchanged  (needs the board; not simulated)
+HW-7-08       NOT RUN   Servo motion  (needs the board; not simulated)
+
+exit 0

@@ -1,0 +1,19 @@
+0x08000580 in app_poll (context=0x20000000 <app>) at firmware/src/app.c:100
+100	    if (context == NULL || context->deps.transmit == NULL) {
+@@CCR1_before=1750
+Note: automatically using hardware breakpoints for read-only addresses.
+@@CR1=129
+@@CCER=1
+@@PSC=15
+@@ARR=19999
+@@CCR1_after=1750
+[Inferior 1 (Remote target) detached]
+
+--- stderr ---
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+

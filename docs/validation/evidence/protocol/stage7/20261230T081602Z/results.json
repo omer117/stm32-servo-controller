@@ -1,0 +1,105 @@
+{
+  "timestamp_utc": "20261230T081602Z",
+  "simulated": false,
+  "environment": {
+    "git_rev": "1b5a952",
+    "git_dirty": false,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw, D0 = PA6",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "flash identical to ELF (gdb compare-sections)"
+  },
+  "target": "board, serial COM3",
+  "tests": [
+    {
+      "id": "HW-7-10",
+      "title": "Limits and rejected requests leave the PWM unchanged",
+      "requirements": "041, 081, 082, 090, 093, 094",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE 90",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 60..120",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 60 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at limit 60",
+          "expected": "1333 +/- 20.6 us",
+          "actual": "1335.1 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 120 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at limit 120",
+          "expected": "1666 +/- 25.7 us",
+          "actual": "1668.8 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 59 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 121 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 200 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 130..150 status",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE with 2 bytes status",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "name": "corrupted SET_ANGLE times out",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "name": "pulse after all rejections",
+          "expected": "1666 +/- 25.7 us",
+          "actual": "1669.4 us",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

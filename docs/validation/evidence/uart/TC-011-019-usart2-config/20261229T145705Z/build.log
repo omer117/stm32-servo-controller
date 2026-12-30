@@ -1,0 +1,39 @@
+mkdir -p build/firmware/src/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/src/main.c -o build/firmware/src/main.o
+mkdir -p build/firmware/src/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/src/app.c -o build/firmware/src/app.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/systick.c -o build/firmware/drivers/systick.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/critical.c -o build/firmware/drivers/critical.o
+mkdir -p build/firmware/startup/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/startup/startup.c -o build/firmware/startup/startup.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/rcc.c -o build/firmware/drivers/rcc.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/gpio.c -o build/firmware/drivers/gpio.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/timer.c -o build/firmware/drivers/timer.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/servo.c -o build/firmware/drivers/servo.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/uart.c -o build/firmware/drivers/uart.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/nvic.c -o build/firmware/drivers/nvic.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/exti.c -o build/firmware/drivers/exti.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/ring_buffer.c -o build/firmware/drivers/ring_buffer.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/crc16.c -o build/firmware/drivers/crc16.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/parser.c -o build/firmware/drivers/parser.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/protocol.c -o build/firmware/drivers/protocol.o
+mkdir -p build/firmware/drivers/
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -g -O0 -ffreestanding -ffunction-sections -fdata-sections -I firmware/include -c firmware/drivers/dispatcher.c -o build/firmware/drivers/dispatcher.o
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -T firmware/startup/STM32F446RE.ld -nostdlib -Wl,--gc-sections  build/firmware/src/main.o build/firmware/src/app.o build/firmware/drivers/systick.o build/firmware/drivers/critical.o build/firmware/startup/startup.o build/firmware/drivers/rcc.o build/firmware/drivers/gpio.o build/firmware/drivers/timer.o build/firmware/drivers/servo.o build/firmware/drivers/uart.o build/firmware/drivers/nvic.o build/firmware/drivers/exti.o build/firmware/drivers/ring_buffer.o build/firmware/drivers/crc16.o build/firmware/drivers/parser.o build/firmware/drivers/protocol.o build/firmware/drivers/dispatcher.o -o build/firmware.elf
+arm-none-eabi-objcopy -O binary build/firmware.elf build/firmware.bin
+arm-none-eabi-size build/firmware.elf
+   text	   data	    bss	    dec	    hex	filename
+   5764	      0	    560	   6324	   18b4	build/firmware.elf

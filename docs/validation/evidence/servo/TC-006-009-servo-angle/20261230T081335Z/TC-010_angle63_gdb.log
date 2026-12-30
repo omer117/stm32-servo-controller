@@ -1,0 +1,19 @@
+0x08000672 in systick_millis () at firmware/drivers/systick.c:23
+23	uint32_t systick_millis(void) { return milliseconds; }
+@@CCR1_before=2000
+Note: automatically using hardware breakpoints for read-only addresses.
+@@CR1=129
+@@CCER=1
+@@PSC=15
+@@ARR=19999
+@@CCR1_after=1350
+[Inferior 1 (Remote target) detached]
+
+--- stderr ---
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+
+warning: A handler for the OS ABI "Windows" is not built into this configuration
+of GDB.  Attempting to continue with the default armv7e-m settings.
+

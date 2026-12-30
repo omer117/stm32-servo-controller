@@ -1,0 +1,75 @@
+{
+  "timestamp_utc": "20261229T151706Z",
+  "simulated": false,
+  "environment": {
+    "git_rev": "2b431f1",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw, D0 = PA6",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "flash identical to ELF (gdb compare-sections)"
+  },
+  "target": "board, serial COM3",
+  "tests": [
+    {
+      "id": "TC-PROTO-017",
+      "title": "SET_ANGLE drives the PWM",
+      "requirements": "040, 042",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE 45 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at 45",
+          "expected": "1250 +/- 19.4 us",
+          "actual": "1251.2 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 90 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at 90",
+          "expected": "1500 +/- 23.1 us",
+          "actual": "1501.2 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 135 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at 135",
+          "expected": "1750 +/- 26.9 us",
+          "actual": "1751.5 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 200 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "pulse after rejection",
+          "expected": "1750 +/- 26.9 us",
+          "actual": "1752.1 us",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

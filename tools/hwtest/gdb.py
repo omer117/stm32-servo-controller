@@ -1,6 +1,6 @@
 """Drive the target through GDB (batch mode) over an OpenOCD gdb-server.
 
-One ``run_gdb`` call = one gdb process: connect, run commands, detach. Values printed
+One ``run_gdb`` call = one gdb process: connect, run commands, resume, detach. Values printed
 with ``printf "@@name=%u\\n", <expr>`` are parsed back into a dict, so any firmware
 function can be called and any register read without reflashing.
 """
@@ -137,7 +137,8 @@ def run_gdb(
     ]
     for c in commands:
         args += ["-ex", c]
-    args += ["-ex", "detach", str(elf)]
+    # A bare detach leaves the core halted under OpenOCD, so resume explicitly.
+    args += ["-ex", "monitor resume", "-ex", "detach", str(elf)]
     try:
         p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired as exc:

@@ -1,0 +1,51 @@
+{
+  "timestamp_utc": "20261230T081542Z",
+  "simulated": false,
+  "environment": {
+    "git_rev": "1b5a952",
+    "git_dirty": false,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw, D0 = PA6",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "flash identical to ELF (gdb compare-sections)"
+  },
+  "target": "board, serial COM3",
+  "tests": [
+    {
+      "id": "TC-PROTO-015",
+      "title": "SET_LIMITS does not move the servo",
+      "requirements": "083",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse before SET_LIMITS",
+          "expected": "1500 +/- 23.1 us",
+          "actual": "1501.8 us",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse after SET_LIMITS",
+          "expected": "1500 +/- 23.1 us",
+          "actual": "1502.2 us",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

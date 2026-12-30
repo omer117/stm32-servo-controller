@@ -1,0 +1,4 @@
+numpy
+pyserial
+pytest
+matplotlib   # optional: waveform images

@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "20261229T154522Z",
+  "git_rev": "ee1031d",
+  "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+  "electrical_verdict": "NOT RUN",
+  "notes": {
+    "before": "angle 135, limits 0..180",
+    "after": "angle 90, limits 45..135, dropped 0, UART errors 0",
+    "no_reset": true
+  },
+  "steps": [
+    {
+      "step": 1,
+      "command": "SET_ANGLE 90",
+      "status": 0,
+      "expected_status": 0,
+      "get_angle": 90,
+      "expected_angle": 90,
+      "expected_us": 1500,
+      "pulse_us": null,
+      "tolerance_us": null,
+      "pwm": "NOT RUN (fx2lafw version query failed (rc=-7); is the fx2lafw firmware loaded?)"
+    },
+    {
+      "step": 2,
+      "command": "SET_ANGLE 45",
+      "status": 0,
+      "expected_status": 0,
+      "get_angle": 45,
+      "expected_angle": 45,
+      "expected_us": 1250,
+      "pulse_us": null,
+      "tolerance_us": null,
+      "pwm": "NOT RUN (fx2lafw version query failed (rc=-7); is the fx2lafw firmware loaded?)"
+    },
+    {
+      "step": 3,
+      "command": "SET_ANGLE 135",
+      "status": 0,
+      "expected_status": 0,
+      "get_angle": 135,
+      "expected_angle": 135,
+      "expected_us": 1750,
+      "pulse_us": null,
+      "tolerance_us": null,
+      "pwm": "NOT RUN (fx2lafw version query failed (rc=-7); is the fx2lafw firmware loaded?)"
+    },
+    {
+      "step": 4,
+      "command": "SET_ANGLE 90",
+      "status": 0,
+      "expected_status": 0,
+      "get_angle": 90,
+      "expected_angle": 90,
+      "expected_us": 1500,
+      "pulse_us": null,
+      "tolerance_us": null,
+      "pwm": "NOT RUN (fx2lafw version query failed (rc=-7); is the fx2lafw firmware loaded?)"
+    },
+    {
+      "step": 5,
+      "command": "SET_ANGLE 150",
+      "status": 3,
+      "expected_status": 3,
+      "get_angle": 90,
+      "expected_angle": 90,
+      "expected_us": 1500,
+      "pulse_us": null,
+      "tolerance_us": null,
+      "pwm": "NOT RUN (fx2lafw version query failed (rc=-7); is the fx2lafw firmware loaded?)"
+    }
+  ]
+}

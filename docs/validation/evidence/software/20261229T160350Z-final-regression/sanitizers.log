@@ -1,0 +1,13 @@
+ring_buffer: 22 Tests 0 Failures 0 Ignored 
+crc16: 25 Tests 0 Failures 0 Ignored 
+parser: 38 Tests 0 Failures 0 Ignored 
+protocol: 7 Tests 0 Failures 0 Ignored 
+dispatcher: 21 Tests 0 Failures 0 Ignored 
+systick: 4 Tests 0 Failures 0 Ignored 
+uart: 7 Tests 0 Failures 0 Ignored 
+servo: 2 Tests 0 Failures 0 Ignored 
+protocol_path: 9 Tests 0 Failures 0 Ignored 
+app: 20 Tests 0 Failures 0 Ignored 
+fuzz: seed 0x1021, 1000000 frames
+fuzz: 19703666 bytes, 314404 packets accepted, no sanitizer report
+exit 0

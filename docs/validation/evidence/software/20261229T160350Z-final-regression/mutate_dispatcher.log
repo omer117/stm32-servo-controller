@@ -1,0 +1,20 @@
+M1 remove SET_ANGLE range validation: DETECTED (5) dispatcher.set_angle_rejects_above_180, dispatcher.set_angle_respects_configured_limits, dispatcher.get_angle_tracks_last_accepted_request
+M2 servo invoked before validation: DETECTED (5) dispatcher.set_angle_rejects_above_180, dispatcher.set_angle_respects_configured_limits, dispatcher.get_angle_tracks_last_accepted_request
+M3 state updated despite rejection: DETECTED (4) dispatcher.set_angle_rejects_above_180, dispatcher.set_angle_respects_configured_limits, dispatcher.get_angle_tracks_last_accepted_request
+M4 no current-angle check in SET_LIMITS: DETECTED (1) dispatcher.set_limits_excluding_current_angle
+M5 equal limits rejected: DETECTED (2) dispatcher.set_limits_excluding_current_angle, dispatcher.set_limits_equal
+M6 diagnostic byte order swapped: DETECTED (3) dispatcher.get_status_little_endian, integration.command_sequence, integration.ring_buffer_overflow_is_reported
+M7 response bit omitted: DETECTED (23) dispatcher.unknown_commands, dispatcher.wrong_lengths, dispatcher.set_angle_accepts_range_ends
+M8 CRC bytes reversed: DETECTED (10) protocol.zero_length_payload, protocol.one_byte_payload, protocol.max_payload
+M9 output capacity check removed: DETECTED (1) protocol.every_short_capacity_writes_nothing
+M10 incoming response gets a reply: DETECTED (2) dispatcher.incoming_responses_are_ignored, integration.incoming_responses_do_not_loop
+M11 central length check removed: DETECTED (2) dispatcher.wrong_lengths, integration.wrong_command_length_is_answered
+M12 SET_LIMITS upper bound removed: DETECTED (3) dispatcher.set_limits_above_180, dispatcher.set_limits_invalid_and_excluding_is_out_of_range, dispatcher.set_limits_can_widen_again
+M13 min committed before validation: DETECTED (5) dispatcher.set_limits_reversed, dispatcher.set_limits_above_180, dispatcher.set_limits_excluding_current_angle
+M14 SET_LIMITS moves the servo: DETECTED (5) dispatcher.set_angle_respects_configured_limits, dispatcher.get_status_little_endian, dispatcher.set_limits_stores_without_moving
+M15 missing servo dependency accepted: DETECTED (1) dispatcher.init_rejects_missing_dependencies
+M16 serializer length limit removed: DETECTED (1) protocol.length_above_32_writes_nothing
+M17 CRC skips the length byte: DETECTED (10) protocol.zero_length_payload, protocol.one_byte_payload, protocol.max_payload
+M18 redundant 180 check in SET_ANGLE removed: SURVIVED (0) (equivalent mutant, expected) 
+17 non-equivalent mutations; unexpected results: 0
+exit 0

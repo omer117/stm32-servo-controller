@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "20261229T145720Z",
+  "verdict": "FAIL",
+  "serial_port": "COM3",
+  "environment": {
+    "git_rev": "316666a",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "not used",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "not run"
+  },
+  "tests": [
+    {
+      "id": "TC-020",
+      "name": "Interrupt-driven reception of 'ABC'",
+      "verdict": "FAIL",
+      "details": "rx_count +0 (expected +3), last byte 0x00 (expected 0x43), errors +0"
+    },
+    {
+      "id": "TC-021",
+      "name": "Overrun fault injection (IRQ38 masked): ORE set in USART2_SR",
+      "verdict": "PASS",
+      "details": "USART2_SR = 0x000000F8, ORE (bit 3) = 1"
+    },
+    {
+      "id": "TC-022",
+      "name": "ISR detects and counts the overrun (error count +1, ORE flag recorded)",
+      "verdict": "FAIL",
+      "details": "error count +0 (expected +1), error flags 0x00"
+    },
+    {
+      "id": "TC-023",
+      "name": "Reception recovers after the overrun ('Z' received, no new error)",
+      "verdict": "FAIL",
+      "details": "rx_count +0 (expected +1), last byte 0x00 (expected 0x5A), errors +0 (expected +0)"
+    },
+    {
+      "id": "TC-024",
+      "name": "Framing error via BREAK is detected and recovered from",
+      "verdict": "INCONCLUSIVE",
+      "details": "no error counted after BREAK: the ST-LINK virtual COM port may not forward it, so the fault injection itself is not proven"
+    }
+  ]
+}

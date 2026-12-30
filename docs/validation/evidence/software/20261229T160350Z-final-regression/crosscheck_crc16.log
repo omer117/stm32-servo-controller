@@ -1,0 +1,2 @@
+seed 0x1021: 77576 inputs: C == crc_hqx == long division; 14 spec frames match and equal the frames in test_crc16.c
+exit 0

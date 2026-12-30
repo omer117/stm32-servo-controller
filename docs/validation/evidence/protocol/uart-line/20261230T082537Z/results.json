@@ -1,0 +1,327 @@
+{
+  "timestamp_utc": "20261230T082537Z",
+  "simulated": false,
+  "target": "board, serial COM3",
+  "environment": {
+    "git_rev": "1b5a952",
+    "git_dirty": true,
+    "elf": "build/firmware.elf",
+    "elf_sha256": "53110e0a5675cc647ab68ad4dcdd561751bbe0efd1a3b08d09d11342ed8ba678",
+    "tools": "GNU gdb (GDB) 18.1; Open On-Chip Debugger 0.12.0; Python 3.14.3",
+    "analyzer": "FX2 / fx2lafw, D0 = PA6, D1 = PA2, D2 = PA3",
+    "host": "Windows-11-10.0.26300-SP0",
+    "image_check": "flash identical to ELF (gdb compare-sections)"
+  },
+  "tests": [
+    {
+      "id": "HW-7-11",
+      "title": "Every command decoded on both UART lines",
+      "requirements": "001, 010..013, 020..022, 030..033",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_LIMITS 0..180 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "PING status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 90 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "GET_STATUS status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 181 status",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "name": "SET_LIMITS 100..120 status",
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        },
+        {
+          "name": "unknown 0x10 status",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "name": "PING with 1 byte status",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "name": "bytes on PA3 (requests)",
+          "expected": "aa 55 02 05 00 b4 07 65 aa 55 00 03 6c 2d aa 55 01 01 5a 22 33 aa 55 00 02 4d 3d aa 55 00 04 8b 5d aa 55 01 01 b5 e3 3f aa 55 02 05 64 78 29 ba aa 55 00 10 3e 0f aa 55 01 03 00 ff ae",
+          "actual": "aa 55 02 05 00 b4 07 65 aa 55 00 03 6c 2d aa 55 01 01 5a 22 33 aa 55 00 02 4d 3d aa 55 00 04 8b 5d aa 55 01 01 b5 e3 3f aa 55 02 05 64 78 29 ba aa 55 00 10 3e 0f aa 55 01 03 00 ff ae",
+          "passed": true
+        },
+        {
+          "name": "bytes on PA2 (responses)",
+          "expected": "aa 55 01 85 00 c1 1f aa 55 01 83 00 67 b5 aa 55 01 81 00 05 d3 aa 55 02 82 00 5a 2d c7 aa 55 0b 84 00 00 b4 00 00 00 00 00 00 00 00 d9 9c aa 55 01 81 03 66 e3 aa 55 01 85 04 45 5f aa 55 01 90 01 66 f3 aa 55 01 83 02 25 95",
+          "actual": "aa 55 01 85 00 c1 1f aa 55 01 83 00 67 b5 aa 55 01 81 00 05 d3 aa 55 02 82 00 5a 2d c7 aa 55 0b 84 00 00 b4 00 00 00 00 00 00 00 00 d9 9c aa 55 01 81 03 66 e3 aa 55 01 85 04 45 5f aa 55 01 90 01 66 f3 aa 55 01 83 02 25 95",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-12",
+      "title": "End angles commanded over UART",
+      "requirements": "040",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_ANGLE 0 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE after 0",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "pulse at 0",
+          "expected": "1000 +/- 17.1 us",
+          "actual": "1002.1 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 180 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE after 180",
+          "expected": "180",
+          "actual": "180",
+          "passed": true
+        },
+        {
+          "name": "pulse at 180",
+          "expected": "2000 +/- 32.2 us",
+          "actual": "2004.1 us",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 135 status",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "GET_ANGLE after 135",
+          "expected": "135",
+          "actual": "135",
+          "passed": true
+        },
+        {
+          "name": "pulse at 135",
+          "expected": "1750 +/- 28.4 us",
+          "actual": "1753.8 us",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-13",
+      "title": "Framing error counted and recovered from",
+      "requirements": "072, 105",
+      "equipment": "analyzer",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "SET_LIMITS 45..150",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "1: low level on PA3",
+          "expected": "> 87 us",
+          "actual": "157.0 us",
+          "passed": true
+        },
+        {
+          "name": "1: next PING",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "1: UART error count increase",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "name": "1: dropped bytes",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "1: limits kept, so no reset",
+          "expected": "(45, 150)",
+          "actual": "(45, 150)",
+          "passed": true
+        },
+        {
+          "name": "1: angle",
+          "expected": "135",
+          "actual": "135",
+          "passed": true
+        },
+        {
+          "name": "2: low level on PA3",
+          "expected": "> 87 us",
+          "actual": "156.0 us",
+          "passed": true
+        },
+        {
+          "name": "2: next PING",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "2: UART error count increase",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "name": "2: dropped bytes",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "2: limits kept, so no reset",
+          "expected": "(45, 150)",
+          "actual": "(45, 150)",
+          "passed": true
+        },
+        {
+          "name": "2: angle",
+          "expected": "135",
+          "actual": "135",
+          "passed": true
+        },
+        {
+          "name": "3: low level on PA3",
+          "expected": "> 87 us",
+          "actual": "157.0 us",
+          "passed": true
+        },
+        {
+          "name": "3: next PING",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "3: UART error count increase",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "name": "3: dropped bytes",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "name": "3: limits kept, so no reset",
+          "expected": "(45, 150)",
+          "actual": "(45, 150)",
+          "passed": true
+        },
+        {
+          "name": "3: angle",
+          "expected": "135",
+          "actual": "135",
+          "passed": true
+        },
+        {
+          "name": "last error flags in the ISR (FE = 0x02)",
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "HW-7-14",
+      "title": "60 s of mixed traffic",
+      "requirements": "002, 003, 041",
+      "equipment": "nucleo",
+      "verdict": "PASS",
+      "reason": "",
+      "checks": [
+        {
+          "name": "requests",
+          "expected": "> 1000",
+          "actual": "17851 in 60 s, 4642 of them invalid on purpose",
+          "passed": true
+        },
+        {
+          "name": "failures",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "name": "worst latency",
+          "expected": "< 200 ms",
+          "actual": "7.6 ms",
+          "passed": true
+        },
+        {
+          "name": "counters",
+          "expected": "(0, 0)",
+          "actual": "(0, 0)",
+          "passed": true
+        },
+        {
+          "name": "SET_ANGLE 135 at the end",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
