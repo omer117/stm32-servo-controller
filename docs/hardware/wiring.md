@@ -7,7 +7,11 @@ Board: NUCLEO-F446RE. The PC connects to the ST-LINK USB port, which carries pow
 | Analyzer | NUCLEO |
 |---|---|
 | D0 | PA6: CN10 pin 13 |
+| D1, for `run_uart_line_tests.py` only | PA2 (MCU TX): CN3, pin marked RX |
+| D2, for `run_uart_line_tests.py` only | PA3 (MCU RX): CN3, pin marked TX |
 | GND | CN10 pin 9 |
+
+PA2 and PA3 are not available on CN10 by default: solder bridges SB62 and SB63 are open.
 
 ## SG90 servo with an external supply
 

@@ -6,10 +6,10 @@ A servo controller for the STM32F446RE written at register level, without HAL, C
 
 | Result | |
 |---|---|
-| Host tests | 155 / 155 C tests, also under ASan and UBSan; 82 / 82 Python tests |
-| Hardware tests | 34 of 37 PASS; 1 PARTIAL, 1 NOT RUN, 1 INCONCLUSIVE ([why](docs/validation/final_validation_report.md#1-summary)) |
+| Host tests | 155 / 155 C tests, also under ASan and UBSan; 104 / 104 Python tests |
+| Hardware tests | 38 of 41 PASS; 1 PARTIAL, 1 NOT RUN, 1 INCONCLUSIVE ([why](docs/validation/final_validation_report.md#1-summary)) |
 | Footprint (`-O0`) | 5764 bytes flash, 560 bytes static RAM |
-| Reliability | 1000 consecutive requests, 0 failures, slowest response 6.0 ms seen by the PC |
+| Reliability | 17851 requests in 60 s, 0 failures, slowest response 7.6 ms seen by the PC |
 
 ![PWM on PA6 for each command of the servo run](docs/images/servo_sequence.png)
 
@@ -191,7 +191,7 @@ Running on the real board found defects that the PC tests had missed, all of the
 
 - PA6 floats while the MCU is in reset, so a powered servo may twitch. The first pulse after reset is not verified.
 - There is no position feedback. Accuracy and operation under load were not tested.
-- Framing, parity and noise errors were tested on the PC only.
+- Parity and noise errors were tested on the PC only.
 - There is no watchdog, and nothing detects a stack overflow.
 
 Full list: [known limitations and future improvements](docs/known_limitations.md).

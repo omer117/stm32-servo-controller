@@ -19,7 +19,7 @@
 
 ## Verification gaps
 
-- Framing, parity and noise errors were tested on the host only (TC-024 is INCONCLUSIVE).
+- Parity and noise errors were tested on the host only. Framing errors were verified on the board by HW-7-13; TC-024, which uses a BREAK, stays INCONCLUSIVE.
 - The wrap-around of the UART error counter has no test (REQ-PROTO-073 is PARTIAL).
 - `run_servo_motion.py`, `load_fx2lafw.py` and `plot_servo_run.py` have no unit tests.
 - The hardware tools were used on one Windows PC with one board and one analyzer.
@@ -32,7 +32,7 @@ Hardware:
 - Add an external pull-down resistor (about 10 kOhm) from PA6 to GND, so the servo signal stays low during reset.
 - With the resistor fitted, run TC-PROTO-042 and the reset part of HW-7-08.
 - Measure the servo's position, also under load.
-- Inject framing, parity and noise errors with a second serial adapter.
+- Inject parity and noise errors with a second serial adapter.
 
 Software:
 

@@ -71,6 +71,14 @@ Run these as well.
 | TC-011..019 | USART2, clock and pin configuration | REQ-PROTO-001 | nucleo | `run_uart_tests.py` | **yes** |
 | TC-020..024 | Interrupt reception, overrun, recovery, BREAK | REQ-PROTO-072 | nucleo | `run_uart_irq_tests.py` | **yes** |
 
+## UART line tests
+
+```sh
+python tests/hardware/run_uart_line_tests.py --serial COM3
+```
+
+HW-7-11..14: both UART lines decoded, end angles over UART, framing error by a baud rate mismatch, 60 s of traffic. Analyzer on PA6, PA2 and PA3 ([wiring](../hardware/wiring.md)), servo **disconnected**. Resets the board, never flashes it.
+
 ## What the board tests cannot show
 
 | Behaviour | Why | Covered by |
@@ -79,7 +87,7 @@ Run these as well.
 | Acceptance point (REQ-PROTO-108) | Needs an error between two instructions | `test_app.c` |
 | Critical section and idle snapshot race (REQ-PROTO-104, 107) | Same | `test_app.c`, disassembly |
 | 19 ms against 20 ms (REQ-PROTO-096) | USB serial timing jitter | `test_app.c`, parser tests |
-| Framing, parity and noise errors | No proven way to inject them: the ST-LINK turns a BREAK into a reset (TC-024 is INCONCLUSIVE) | `test_uart.c` |
+| Parity and noise errors | No proven way to inject them | `test_uart.c` |
 | Millisecond counter wrap (REQ-PROTO-111) | 49.7 days | `test_app.c` |
 
 ## What the simulator does and does not model

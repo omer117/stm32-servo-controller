@@ -465,7 +465,7 @@ State on 2026-12-29. Details: [final validation report](../validation/final_vali
 | Item | Status |
 |---|---|
 | USART2 configuration, 115200 8N1 | Implemented. TC-011..019 PASS on the board. |
-| RX interrupt to ring buffer, error counter and accessor | Implemented. Overrun verified on the board; framing, parity and noise errors on the host only. |
+| RX interrupt to ring buffer, error counter and accessor | Implemented. Overrun and framing errors verified on the board; parity and noise errors on the host only. |
 | Application layer, time base, loss recovery, blocking TX | Implemented. Exercised on the board; the race conditions of section 5.2 are verified on the host only. |
 | Servo PWM | Pulse widths and frequency PASS on the board. The first pulse after reset (TC-PROTO-042) is NOT RUN. |
 | Host protocol tool | Implemented (`tools/hostproto/`), used on the board. |
