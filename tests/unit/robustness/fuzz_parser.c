@@ -4,8 +4,8 @@
  *
  * Usage: fuzz_parser [seed [frames]]   (defaults 0x1021 and 1000000)
  */
-#include "parser.h"
-#include "crc16.h"
+#include "protocol/parser.h"
+#include "lib/crc16.h"
 #include <stdio.h>
 #include <stdlib.h>
 

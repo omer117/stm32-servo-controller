@@ -1,7 +1,7 @@
 #ifndef GPIO_H
 #define GPIO_H
 
-#include "stm32f446re.h"
+#include "device/stm32f446re.h"
 
 typedef enum {
     GPIO_MODE_INPUT     = 0U,

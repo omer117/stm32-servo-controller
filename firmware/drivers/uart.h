@@ -1,8 +1,8 @@
 #ifndef UART_H
 #define UART_H
 
-#include "ring_buffer.h"
-#include "stm32f446re.h"
+#include "lib/ring_buffer.h"
+#include "device/stm32f446re.h"
 
 #include <stddef.h>
 #include <stdint.h>

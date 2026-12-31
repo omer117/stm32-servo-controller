@@ -278,14 +278,6 @@ def stack_high_water(bench, checks):
     checks.true("stack bytes used", f"<= {STACK_ESTIMATE}", used, 0 < used <= STACK_ESTIMATE)
 
 
-@case("HW-7-07", "Button and LED still work", "-", "nucleo",
-      "Press the blue button B1", "Green LED LD2 lights", manual=True)
-def button_led(bench, checks):
-    bench.reset()
-    checks.equal("LD2 lit after pressing B1", True,
-                 bench.ask("Press the blue button B1. Did LD2 light up?"))
-
-
 @case("HW-7-09", "Rejected requests and angle limits", "041, 042, 081, 082, 092..095", "nucleo",
       "SET_LIMITS 60..120; angles at and beyond both limits; invalid ranges, lengths and command IDs",
       "Each rejection returns its specified status and leaves angle and limits unchanged")

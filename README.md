@@ -45,13 +45,13 @@ Firmware: C11, GNU Arm toolchain, GNU Make. Tests and tools: Unity, Python, pyte
 | Part | What it does | Source |
 |---|---|---|
 | Start-up | Own vector table, `.data`/`.bss` initialization and linker script | [startup](firmware/startup/) |
-| Registers | Own definitions of the peripherals used | [stm32f446re.h](firmware/include/stm32f446re.h) |
-| PWM | TIM3 at 1 MHz: 1 us resolution, 20 ms period; 0..180 degrees maps to 1000..2000 us | [servo.c](firmware/drivers/servo.c), [timer.c](firmware/drivers/timer.c) |
+| Registers | Own definitions of the peripherals used | [stm32f446re.h](firmware/device/stm32f446re.h) |
+| PWM | TIM3 at 1 MHz: 1 us resolution, 20 ms period; 0..180 degrees maps to 1000..2000 us | [servo.c](firmware/services/servo.c), [timer.c](firmware/drivers/timer.c) |
 | UART | Interrupt reception, error flags counted, blocking transmission | [uart.c](firmware/drivers/uart.c) |
-| Ring buffer | 64 slots, single producer and consumer, reception time per byte, dropped-byte count | [ring_buffer.c](firmware/drivers/ring_buffer.c) |
+| Ring buffer | 64 slots, single producer and consumer, reception time per byte, dropped-byte count | [ring_buffer.c](firmware/lib/ring_buffer.c) |
 | Time and critical sections | SysTick at 1 ms; PRIMASK saved and restored | [systick.c](firmware/drivers/systick.c), [critical.c](firmware/drivers/critical.c) |
-| Protocol | CRC, parser, serializer, dispatcher | [crc16.c](firmware/drivers/crc16.c), [parser.c](firmware/drivers/parser.c), [protocol.c](firmware/drivers/protocol.c), [dispatcher.c](firmware/drivers/dispatcher.c) |
-| Application | Main-loop processing, recovery after data loss | [app.c](firmware/src/app.c) |
+| Protocol | CRC, parser, serializer, dispatcher | [crc16.c](firmware/lib/crc16.c), [parser.c](firmware/protocol/parser.c), [protocol.c](firmware/protocol/protocol.c), [dispatcher.c](firmware/protocol/dispatcher.c) |
+| Application | Main-loop processing, recovery after data loss | [app.c](firmware/app/app.c) |
 
 ## Protocol
 
@@ -194,12 +194,22 @@ Full list: [known limitations and future improvements](docs/known_limitations.md
 ## Repository layout
 
 ```text
-firmware/      drivers, application, start-up code, linker script
+firmware/
+  app/         main loop and board wiring (main.c), hardware-independent application layer
+  protocol/    packet parser, response serializer, command dispatcher
+  services/    servo control on top of the timer driver
+  lib/         hardware-free building blocks: ring buffer, CRC-16
+  drivers/     register-level peripheral drivers: RCC, GPIO, TIM, USART, NVIC, SysTick, PRIMASK
+  device/      STM32F446RE register definitions
+  startup/     vector table, reset handler, linker script
+  demos/       stand-alone experiments, not linked into the firmware (button -> LED interrupt)
 tests/         unit, integration, robustness and hardware tests
 tools/         host protocol tool, hardware test library, footprint measurement
 docs/          protocol, wiring, validation reports and raw evidence
 third_party/   Unity test framework
 ```
+
+Each firmware folder keeps its `.c` and `.h` files together, and includes name the layer (`#include "drivers/timer.h"`). A layer only includes the layers below it: `app` wires everything together, `protocol` uses `lib`, `services` uses `drivers`, and `drivers` use `device` and `lib`.
 
 ## License
 

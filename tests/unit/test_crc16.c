@@ -1,10 +1,10 @@
-#include "crc16.h"
+#include "lib/crc16.h"
 #include "unity.h"
 #include <string.h>
 
 /*
  * Expected values come from Python's binascii.crc_hqx(data, 0xFFFF), an
- * implementation independent of firmware/drivers/crc16.c.
+ * implementation independent of firmware/lib/crc16.c.
  */
 
 void setUp(void) {}

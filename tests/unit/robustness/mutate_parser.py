@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-P, C = "firmware/drivers/parser.c", "firmware/drivers/crc16.c"
+P, C = "firmware/protocol/parser.c", "firmware/lib/crc16.c"
 M = [
  ("M1 length > 32 -> >= 32", P, "byte > PROTOCOL_MAX_PAYLOAD", "byte >= PROTOCOL_MAX_PAYLOAD"),
  ("M2 overlapping header broken", P, "} else if (byte != PROTOCOL_HEADER_0) {", "} else {"),
@@ -46,7 +46,7 @@ def failures(cc, d):
     """Build and run test_parser in d. Returns the names of what failed."""
     exe = d / "test_parser.exe"
     subprocess.run([cc, "-std=c11", "-g", "-DUNITY_EXCLUDE_SETJMP_H", "-Ithird_party/unity/src",
-                    "-Ifirmware/include", "tests/unit/test_parser.c", "third_party/unity/src/unity.c",
+                    "-Ifirmware", "tests/unit/test_parser.c", "third_party/unity/src/unity.c",
                     C, P, "-o", str(exe)], cwd=d, check=True)
     try:
         out = subprocess.run([str(exe)], cwd=d, capture_output=True, text=True, timeout=20)

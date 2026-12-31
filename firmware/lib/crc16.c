@@ -1,4 +1,4 @@
-#include "crc16.h"
+#include "lib/crc16.h"
 
 #define CRC16_POLY 0x1021U
 #define CRC16_MSB  0x8000U

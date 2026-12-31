@@ -1,4 +1,4 @@
-#include "timer.h"
+#include "drivers/timer.h"
 
 void timer_pwm_init(TIM_TypeDef *timer,
                     uint16_t prescaler,

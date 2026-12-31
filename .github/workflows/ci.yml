@@ -37,6 +37,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi
       - name: Build, warnings are errors
         run: make CC="arm-none-eabi-gcc -Werror"
+      - name: Build the button and LED demo, warnings are errors
+        run: make CC="arm-none-eabi-gcc -Werror" demo-button-led
       - uses: actions/upload-artifact@v4
         with:
           name: firmware

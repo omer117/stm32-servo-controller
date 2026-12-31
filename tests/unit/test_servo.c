@@ -1,5 +1,5 @@
-#include "dispatcher.h"
-#include "servo.h"
+#include "protocol/dispatcher.h"
+#include "services/servo.h"
 #include "unity.h"
 
 #include <string.h>

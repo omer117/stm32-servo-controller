@@ -1,14 +1,13 @@
-#include "app.h"
-#include "critical.h"
-#include "dispatcher.h"
-#include "exti.h"
-#include "gpio.h"
-#include "nvic.h"
-#include "rcc.h"
-#include "servo.h"
-#include "systick.h"
-#include "timer.h"
-#include "uart.h"
+#include "app/app.h"
+#include "drivers/critical.h"
+#include "drivers/gpio.h"
+#include "drivers/nvic.h"
+#include "drivers/rcc.h"
+#include "drivers/systick.h"
+#include "drivers/timer.h"
+#include "drivers/uart.h"
+#include "protocol/dispatcher.h"
+#include "services/servo.h"
 
 #define CORE_CLOCK 16000000U // HSI, no prescalers
 #define UART_CLOCK 16000000U
@@ -20,9 +19,6 @@
 #define UART_TX_PIN 2U
 #define UART_RX_PIN 3U
 #define UART_AF 7U
-
-#define LED_PIN 5U
-#define BUTTON_PIN 13U
 
 // Written by the USART2 ISR (rx) and the main loop.
 static AppContext app;
@@ -41,8 +37,6 @@ int main(void) {
     rcc_enable_gpioa();
     rcc_enable_tim3();
     rcc_enable_usart2();
-    rcc_enable_gpioc();
-    rcc_enable_syscfg();
 
     // Configure PWM with the dispatcher's initial angle already loaded, then
     // connect PA6 to TIM3_CH1 and start. The stopped counter already drives the
@@ -55,7 +49,10 @@ int main(void) {
     // Time base and application state must exist before reception starts
     const bool ready = systick_init(CORE_CLOCK) && app_init(&app, &app_dependencies);
 
-    // Connect PA2 and PA3 to USART2
+    // Route the serial link to the ST-LINK virtual COM port (the PC):
+    //   PA2 = USART2_TX, MCU transmits responses to the PC
+    //   PA3 = USART2_RX, MCU receives requests from the PC
+    // Both pins use alternate function AF7 (USART1..3 on the F446RE).
     gpio_set_alternate_function(GPIOA, UART_TX_PIN, UART_AF);
     gpio_set_mode(GPIOA, UART_TX_PIN, GPIO_MODE_ALTERNATE);
     gpio_set_alternate_function(GPIOA, UART_RX_PIN, UART_AF);
@@ -70,29 +67,7 @@ int main(void) {
         uart_enable_rx_interrupt(USART2);
     }
 
-    // Configure LED and button
-    gpio_set_mode(GPIOA, LED_PIN, GPIO_MODE_OUTPUT);
-    gpio_set_mode(GPIOC, BUTTON_PIN, GPIO_MODE_INPUT);
-
-    // Initially turn LED off
-    GPIOA->BSRR = (1U << (LED_PIN + 16U));
-
-    // Configure external interrupt
-    exti_init_pc13();
-
-    // Enable interrupt in NVIC
-    nvic_enable_irq(EXTI15_10_IRQ);
-
     while (1) {
         app_poll(&app);
-    }
-}
-
-void EXTI15_10_IRQHandler(void) {
-    if ((EXTI_PR & (1U << BUTTON_PIN)) != 0U) {
-        // EXTI_PR is write-1-to-clear
-        EXTI_PR = (1U << BUTTON_PIN);
-
-        GPIOA->BSRR = (1U << LED_PIN);
     }
 }

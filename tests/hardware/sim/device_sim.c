@@ -12,10 +12,10 @@
  *   W <us>    run for this long of virtual time
  *   M <0|1>   unmask or mask the UART interrupt
  */
-#include "app.h"
-#include "dispatcher.h"
-#include "systick.h"
-#include "uart.h"
+#include "app/app.h"
+#include "protocol/dispatcher.h"
+#include "drivers/systick.h"
+#include "drivers/uart.h"
 
 #include <stdio.h>
 #include <stdlib.h>

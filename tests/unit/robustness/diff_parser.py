@@ -23,8 +23,8 @@ args = ap.parse_args()
 
 tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)  # Windows keeps a loaded DLL open
 library = Path(tmp.name) / ("parser.dll" if os.name == "nt" else "parser.so")
-subprocess.run([args.cc, "-std=c11", "-O2", "-shared", "-fPIC", "-Ifirmware/include",
-                "firmware/drivers/parser.c", "firmware/drivers/crc16.c", "-o", str(library)],
+subprocess.run([args.cc, "-std=c11", "-O2", "-shared", "-fPIC", "-Ifirmware",
+                "firmware/protocol/parser.c", "firmware/lib/crc16.c", "-o", str(library)],
                cwd=ROOT, check=True)
 lib = C.CDLL(str(library))
 class Pkt(C.Structure): _fields_ = [("length", C.c_uint8), ("cmd", C.c_uint8), ("payload", C.c_uint8 * 32)]

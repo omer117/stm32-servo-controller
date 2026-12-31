@@ -14,12 +14,12 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-D, P = "firmware/drivers/dispatcher.c", "firmware/drivers/protocol.c"
+D, P = "firmware/protocol/dispatcher.c", "firmware/protocol/protocol.c"
 SUITES = {
-    "protocol": ["tests/unit/test_protocol.c", P, "firmware/drivers/crc16.c"],
+    "protocol": ["tests/unit/test_protocol.c", P, "firmware/lib/crc16.c"],
     "dispatcher": ["tests/unit/test_dispatcher.c", D],
-    "integration": ["tests/integration/test_protocol_path.c", D, P, "firmware/drivers/crc16.c",
-                    "firmware/drivers/parser.c", "firmware/drivers/ring_buffer.c"],
+    "integration": ["tests/integration/test_protocol_path.c", D, P, "firmware/lib/crc16.c",
+                    "firmware/protocol/parser.c", "firmware/lib/ring_buffer.c"],
 }
 
 RANGE = ("if (angle > DISPATCHER_ANGLE_LIMIT || angle < context->min_angle ||\n"
@@ -72,7 +72,7 @@ def failures(cc, d):
     for name, sources in SUITES.items():
         exe = d / f"{name}.exe"
         subprocess.run([cc, "-std=c11", "-g", "-DUNITY_EXCLUDE_SETJMP_H", "-Ithird_party/unity/src",
-                        "-Ifirmware/include", *sources, "third_party/unity/src/unity.c",
+                        "-Ifirmware", *sources, "third_party/unity/src/unity.c",
                         "-o", str(exe)], cwd=d, check=True)
         try:
             out = subprocess.run([str(exe)], cwd=d, capture_output=True, text=True, timeout=20)

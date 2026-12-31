@@ -16,13 +16,13 @@ USART2 ISR -> ring buffer (byte + time) -> parser -> dispatcher -> serializer ->
 
 | Area | Files |
 |---|---|
-| 1 ms time base | `firmware/drivers/systick.c`, `firmware/include/systick.h` |
-| Time-stamped RX queue, consumer-side discard | `firmware/drivers/ring_buffer.c`, `firmware/include/ring_buffer.h` |
-| ISR to ring buffer, error count accessor, blocking write | `firmware/drivers/uart.c`, `firmware/include/uart.h` |
-| Hardware-independent application layer | `firmware/src/app.c`, `firmware/include/app.h` |
-| PRIMASK save/restore | `firmware/drivers/critical.c`, `firmware/include/critical.h` |
-| Start-up PWM and wiring | `firmware/drivers/servo.c`, `firmware/src/main.c` |
-| SysTick register block | `firmware/include/stm32f446re.h` |
+| 1 ms time base | `firmware/drivers/systick.c`, `firmware/drivers/systick.h` |
+| Time-stamped RX queue, consumer-side discard | `firmware/lib/ring_buffer.c`, `firmware/lib/ring_buffer.h` |
+| ISR to ring buffer, error count accessor, blocking write | `firmware/drivers/uart.c`, `firmware/drivers/uart.h` |
+| Hardware-independent application layer | `firmware/app/app.c`, `firmware/app/app.h` |
+| PRIMASK save/restore | `firmware/drivers/critical.c`, `firmware/drivers/critical.h` |
+| Start-up PWM and wiring | `firmware/services/servo.c`, `firmware/app/main.c` |
+| SysTick register block | `firmware/device/stm32f446re.h` |
 | Tests | `tests/unit/test_{systick,uart,servo,ring_buffer}.c`, `tests/integration/test_app.c` |
 
 Parser, dispatcher, serializer and CRC are unchanged.

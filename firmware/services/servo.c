@@ -1,5 +1,5 @@
-#include "servo.h"
-#include "timer.h"
+#include "services/servo.h"
+#include "drivers/timer.h"
 
 // 16 MHz / (15 + 1) = 1 MHz, so one count is 1 us; (19999 + 1) us = 20 ms period.
 #define SERVO_PWM_PRESCALER 15U

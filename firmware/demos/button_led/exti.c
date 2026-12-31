@@ -1,5 +1,5 @@
-#include "exti.h"
-#include "stm32f446re.h"
+#include "demos/button_led/exti.h"
+#include "device/stm32f446re.h"
 
 #define EXTI_LINE       (1U << 13U)
 #define EXTI_PORT_MASK  (0xFU << 4U)

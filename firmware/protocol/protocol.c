@@ -1,6 +1,6 @@
-#include "protocol.h"
+#include "protocol/protocol.h"
 
-#include "crc16.h"
+#include "lib/crc16.h"
 
 size_t protocol_serialize(const ProtocolPacket *packet, uint8_t *buffer, size_t capacity)
 {

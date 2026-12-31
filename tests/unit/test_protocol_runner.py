@@ -23,7 +23,7 @@ PLAN = ROOT / "docs" / "validation" / "stage7_hardware_test_plan.md"
 SIMULATABLE = {"TC-PROTO-016", "TC-PROTO-018", "TC-PROTO-019", "TC-PROTO-023", "TC-PROTO-026",
                "HW-7-02", "HW-7-03", "HW-7-04", "HW-7-05", "HW-7-09"}
 BOARD_ONLY = {"TC-PROTO-015", "TC-PROTO-017", "TC-PROTO-042", "HW-7-01", "HW-7-06",
-              "HW-7-07", "HW-7-08", "HW-7-10"}
+              "HW-7-08", "HW-7-10"}
 
 
 @pytest.fixture(scope="module")
@@ -64,12 +64,12 @@ def test_simulated_cases_pass_and_board_cases_are_not_run(sim_exe):
 
 MUTATIONS = [
     ("firmware/drivers/uart.c", "            uart_error_count++;\n", "", "HW-7-02"),
-    ("firmware/drivers/ring_buffer.c", "dropped + 1U", "dropped", "HW-7-03"),
-    ("firmware/drivers/parser.c",
+    ("firmware/lib/ring_buffer.c", "dropped + 1U", "dropped", "HW-7-03"),
+    ("firmware/protocol/parser.c",
      "< parser->timeout_ms) {", "< parser->timeout_ms || now_ms != 0U) {", "TC-PROTO-026"),
-    ("firmware/drivers/dispatcher.c", "context->max_angle = DISPATCHER_ANGLE_LIMIT;",
+    ("firmware/protocol/dispatcher.c", "context->max_angle = DISPATCHER_ANGLE_LIMIT;",
      "context->max_angle = 170U;", "TC-PROTO-016"),
-    ("firmware/drivers/parser.c", "if (parser->received_crc != parser->calculated_crc) {",
+    ("firmware/protocol/parser.c", "if (parser->received_crc != parser->calculated_crc) {",
      "if (0) {", "TC-PROTO-019"),
 ]
 

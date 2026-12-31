@@ -9,11 +9,11 @@ Board: NUCLEO-F446RE, USART2 on PA2 (TX) / PA3 (RX) through the ST-LINK virtual 
 
 | Area | Files |
 |---|---|
-| USART2 driver (register level, BRR computed from clock and baud rate, polling TX/RX, RX interrupt, error counters) | `firmware/drivers/uart.c`, `firmware/include/uart.h` |
-| NVIC enable / disable (ISER/ICER, write-1-to-set / write-1-to-clear) | `firmware/drivers/nvic.c`, `firmware/include/nvic.h` |
-| EXTI13 on PC13 (falling edge, `EXTI_PR` write-1-to-clear) | `firmware/drivers/exti.c`, `firmware/include/exti.h` |
+| USART2 driver (register level, BRR computed from clock and baud rate, polling TX/RX, RX interrupt, error counters) | `firmware/drivers/uart.c`, `firmware/drivers/uart.h` |
+| NVIC enable / disable (ISER/ICER, write-1-to-set / write-1-to-clear) | `firmware/drivers/nvic.c`, `firmware/drivers/nvic.h` |
+| EXTI13 on PC13 (falling edge, `EXTI_PR` write-1-to-clear) | `firmware/drivers/exti.c`, `firmware/drivers/exti.h` |
 | Vector table with USART2 (IRQ38) and EXTI15_10 (IRQ40) entries, weak default handlers | `firmware/startup/startup.c` |
-| Button -> LED experiment (ISR in `main.c`) | `firmware/src/main.c` |
+| Button -> LED experiment (ISR in `main.c`) | `firmware/app/main.c` |
 
 ## Manual results (learning phase, console output, no logs kept in the repository)
 

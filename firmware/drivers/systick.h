@@ -1,7 +1,7 @@
 #ifndef SYSTICK_H
 #define SYSTICK_H
 
-#include "stm32f446re.h"
+#include "device/stm32f446re.h"
 
 #include <stdbool.h>
 #include <stdint.h>

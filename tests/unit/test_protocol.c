@@ -1,4 +1,4 @@
-#include "protocol.h"
+#include "protocol/protocol.h"
 #include "unity.h"
 
 #include <string.h>
