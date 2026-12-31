@@ -55,7 +55,10 @@ int main(void) {
     // Time base and application state must exist before reception starts
     const bool ready = systick_init(CORE_CLOCK) && app_init(&app, &app_dependencies);
 
-    // Connect PA2 and PA3 to USART2
+    // Route the serial link to the ST-LINK virtual COM port (the PC):
+    //   PA2 = USART2_TX, MCU transmits responses to the PC
+    //   PA3 = USART2_RX, MCU receives requests from the PC
+    // Both pins use alternate function AF7 (USART1..3 on the F446RE).
     gpio_set_alternate_function(GPIOA, UART_TX_PIN, UART_AF);
     gpio_set_mode(GPIOA, UART_TX_PIN, GPIO_MODE_ALTERNATE);
     gpio_set_alternate_function(GPIOA, UART_RX_PIN, UART_AF);
