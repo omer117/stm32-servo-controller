@@ -1,6 +1,5 @@
 #include "app/app.h"
 #include "drivers/critical.h"
-#include "drivers/exti.h"
 #include "drivers/gpio.h"
 #include "drivers/nvic.h"
 #include "drivers/rcc.h"
@@ -21,9 +20,6 @@
 #define UART_RX_PIN 3U
 #define UART_AF 7U
 
-#define LED_PIN 5U
-#define BUTTON_PIN 13U
-
 // Written by the USART2 ISR (rx) and the main loop.
 static AppContext app;
 
@@ -41,8 +37,6 @@ int main(void) {
     rcc_enable_gpioa();
     rcc_enable_tim3();
     rcc_enable_usart2();
-    rcc_enable_gpioc();
-    rcc_enable_syscfg();
 
     // Configure PWM with the dispatcher's initial angle already loaded, then
     // connect PA6 to TIM3_CH1 and start. The stopped counter already drives the
@@ -73,29 +67,7 @@ int main(void) {
         uart_enable_rx_interrupt(USART2);
     }
 
-    // Configure LED and button
-    gpio_set_mode(GPIOA, LED_PIN, GPIO_MODE_OUTPUT);
-    gpio_set_mode(GPIOC, BUTTON_PIN, GPIO_MODE_INPUT);
-
-    // Initially turn LED off
-    GPIOA->BSRR = (1U << (LED_PIN + 16U));
-
-    // Configure external interrupt
-    exti_init_pc13();
-
-    // Enable interrupt in NVIC
-    nvic_enable_irq(EXTI15_10_IRQ);
-
     while (1) {
         app_poll(&app);
-    }
-}
-
-void EXTI15_10_IRQHandler(void) {
-    if ((EXTI_PR & (1U << BUTTON_PIN)) != 0U) {
-        // EXTI_PR is write-1-to-clear
-        EXTI_PR = (1U << BUTTON_PIN);
-
-        GPIOA->BSRR = (1U << LED_PIN);
     }
 }

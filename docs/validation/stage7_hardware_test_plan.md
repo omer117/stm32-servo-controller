@@ -21,7 +21,6 @@ Close PulseView and other GDB sessions first.
 python tests/hardware/run_protocol_tests.py --list
 python tests/hardware/run_protocol_tests.py --sim                                   # no board
 python tests/hardware/run_protocol_tests.py --serial COM3                           # nucleo
-python tests/hardware/run_protocol_tests.py --serial COM3 --manual                  # nucleo, with HW-7-07
 python tests/hardware/run_protocol_tests.py --serial COM3 --equipment analyzer
 python tests/hardware/run_protocol_tests.py --serial COM3 --equipment servo --manual
 python -m tools.hostproto --serial COM3 get-status                                  # by hand
@@ -49,7 +48,6 @@ reports to `build/protocol-sim/`.
 | HW-7-05 | Continuous Stop-and-Wait traffic | 002, 003, 109 | nucleo | auto | 1000 requests, mixed commands | No timeout or bad response, counters stay 0, every response within 200 ms |
 | HW-7-01 | SysTick period | 111 | nucleo | auto | Read the millisecond counter twice, 10 s apart, without halting the CPU | Rate within 1.5 % of 1000 per second (HSI tolerance plus margin) |
 | HW-7-06 | Stack high-water mark | - | nucleo | auto | Fill unused stack with a pattern, run every command and an overflow, read it back | Deepest use at most the static estimate of 356 bytes |
-| HW-7-07 | Button and LED still work | - | nucleo | manual | Press the blue button B1 | Green LED LD2 lights |
 | HW-7-09 | Rejected requests and angle limits | 041, 042, 081, 082, 092..095 | nucleo | auto | SET_LIMITS 60..120; angles at and beyond both limits; invalid ranges, lengths and command IDs | Each rejection returns its specified status and leaves angle and limits unchanged |
 | TC-PROTO-015 | SET_LIMITS does not move the servo | 083 | analyzer | auto | SET_ANGLE 90, capture, SET_LIMITS 45..135, capture | 1500 us pulse in both captures |
 | TC-PROTO-017 | SET_ANGLE drives the PWM | 040, 042 | analyzer | auto | SET_ANGLE 45, 90, 135, then the out of range value 200 | Pulse 1250, 1500, 1750 us; unchanged after the rejection |

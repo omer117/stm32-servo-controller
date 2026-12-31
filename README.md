@@ -199,9 +199,10 @@ firmware/
   protocol/    packet parser, response serializer, command dispatcher
   services/    servo control on top of the timer driver
   lib/         hardware-free building blocks: ring buffer, CRC-16
-  drivers/     register-level peripheral drivers: RCC, GPIO, TIM, USART, NVIC, EXTI, SysTick, PRIMASK
+  drivers/     register-level peripheral drivers: RCC, GPIO, TIM, USART, NVIC, SysTick, PRIMASK
   device/      STM32F446RE register definitions
   startup/     vector table, reset handler, linker script
+  demos/       stand-alone experiments, not linked into the firmware (button -> LED interrupt)
 tests/         unit, integration, robustness and hardware tests
 tools/         host protocol tool, hardware test library, footprint measurement
 docs/          protocol, wiring, validation reports and raw evidence

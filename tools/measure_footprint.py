@@ -23,7 +23,7 @@ CFLAGS = " ".join(CPU + ["-std=c11", "-Wall", "-Wextra", "-g", "-O0", "-ffreesta
                          "-fstack-usage"])
 # 8 words pushed by hardware on exception entry, plus 4 bytes of possible alignment.
 EXCEPTION_FRAME = 32 + 4
-ISRS = ["USART2_IRQHandler", "SysTick_Handler", "EXTI15_10_IRQHandler"]
+ISRS = ["USART2_IRQHandler", "SysTick_Handler"]
 
 INDIRECT = {
     "discard_if_lost": ["critical_enter", "uart_get_error_count", "critical_exit"],

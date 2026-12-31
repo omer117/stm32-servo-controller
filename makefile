@@ -32,7 +32,6 @@ SRCS = firmware/app/main.c \
        firmware/services/servo.c \
        firmware/drivers/uart.c \
        firmware/drivers/nvic.c \
-       firmware/drivers/exti.c \
        firmware/lib/ring_buffer.c \
        firmware/lib/crc16.c \
        firmware/protocol/parser.c \
@@ -55,6 +54,24 @@ $(BUILD_DIR)/$(TARGET).bin: $(BUILD_DIR)/$(TARGET).elf
 
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).bin
 	$(SIZE) $(BUILD_DIR)/$(TARGET).elf
+
+# Stand-alone button -> LED external-interrupt demo (not part of the servo firmware).
+# Build with `make demo-button-led`.
+DEMO_BUTTON_LED_DIR  = $(BUILD_DIR)/demo-button-led
+DEMO_BUTTON_LED_SRCS = firmware/demos/button_led/main.c \
+                       firmware/demos/button_led/exti.c \
+                       firmware/startup/startup.c \
+                       firmware/drivers/rcc.c \
+                       firmware/drivers/gpio.c \
+                       firmware/drivers/nvic.c
+DEMO_BUTTON_LED_OBJS = $(patsubst %.c,$(BUILD_DIR)/%.o,$(DEMO_BUTTON_LED_SRCS))
+
+$(DEMO_BUTTON_LED_DIR)/demo-button-led.elf: $(DEMO_BUTTON_LED_OBJS) $(LDSCRIPT)
+	mkdir -p $(dir $@)
+	$(CC) $(LDFLAGS) $(DEMO_BUTTON_LED_OBJS) -o $@
+
+demo-button-led: $(DEMO_BUTTON_LED_DIR)/demo-button-led.elf
+	$(SIZE) $<
 
 clean:
 	rm -rf $(BUILD_DIR)
@@ -120,4 +137,4 @@ test-integration: $(INTEGRATION_EXE) $(APP_EXE)
 
 test: $(addprefix run-test-,$(UNIT_TESTS)) test-integration
 
-.PHONY: all clean test test-integration
+.PHONY: all clean test test-integration demo-button-led

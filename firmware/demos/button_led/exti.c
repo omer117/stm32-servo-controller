@@ -1,4 +1,4 @@
-#include "drivers/exti.h"
+#include "demos/button_led/exti.h"
 #include "device/stm32f446re.h"
 
 #define EXTI_LINE       (1U << 13U)
