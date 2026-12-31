@@ -1,10 +1,10 @@
 #ifndef APP_H
 #define APP_H
 
-#include "dispatcher.h"
-#include "parser.h"
-#include "protocol.h"
-#include "ring_buffer.h"
+#include "protocol/dispatcher.h"
+#include "protocol/parser.h"
+#include "protocol/protocol.h"
+#include "lib/ring_buffer.h"
 
 #include <stdbool.h>
 #include <stddef.h>

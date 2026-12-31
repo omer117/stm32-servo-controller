@@ -1,5 +1,5 @@
-#include "rcc.h"
-#include "stm32f446re.h"
+#include "drivers/rcc.h"
+#include "device/stm32f446re.h"
 
 void rcc_enable_gpioa(void) {
     RCC_AHB1ENR |= (1U << 0);

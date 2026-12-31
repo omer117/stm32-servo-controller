@@ -1,4 +1,4 @@
-#include "critical.h"
+#include "drivers/critical.h"
 
 // Target only (Cortex-M instructions). "memory" keeps the compiler from moving
 // accesses into or out of the masked region.

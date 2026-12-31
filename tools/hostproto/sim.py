@@ -11,10 +11,10 @@ import shutil
 import subprocess
 from pathlib import Path
 
-SOURCES = ["tests/hardware/sim/device_sim.c", "firmware/src/app.c", "firmware/drivers/uart.c",
-           "firmware/drivers/systick.c", "firmware/drivers/ring_buffer.c",
-           "firmware/drivers/crc16.c", "firmware/drivers/parser.c",
-           "firmware/drivers/protocol.c", "firmware/drivers/dispatcher.c"]
+SOURCES = ["tests/hardware/sim/device_sim.c", "firmware/app/app.c", "firmware/drivers/uart.c",
+           "firmware/drivers/systick.c", "firmware/lib/ring_buffer.c",
+           "firmware/lib/crc16.c", "firmware/protocol/parser.c",
+           "firmware/protocol/protocol.c", "firmware/protocol/dispatcher.c"]
 
 
 def find_compiler() -> str:
@@ -31,7 +31,7 @@ def build(root: Path, out_dir: Path) -> Path:
     env = dict(os.environ)
     env["PATH"] = os.path.dirname(compiler) + os.pathsep + env["PATH"]
     result = subprocess.run([compiler, "-std=c11", "-Wall", "-Wextra", "-Werror", "-g",
-                             "-I", "firmware/include", *SOURCES, "-o", str(exe)],
+                             "-I", "firmware", *SOURCES, "-o", str(exe)],
                             cwd=root, env=env, capture_output=True, text=True, timeout=120)
     if result.returncode != 0:
         raise RuntimeError(f"simulator build failed:\n{result.stderr}")

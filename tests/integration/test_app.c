@@ -1,6 +1,6 @@
-#include "app.h"
-#include "systick.h"
-#include "uart.h"
+#include "app/app.h"
+#include "drivers/systick.h"
+#include "drivers/uart.h"
 #include "unity.h"
 
 #include <string.h>

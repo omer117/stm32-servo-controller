@@ -13,12 +13,12 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-APP, UART, RB = "firmware/src/app.c", "firmware/drivers/uart.c", "firmware/drivers/ring_buffer.c"
-COMMON = ["firmware/drivers/ring_buffer.c", "firmware/drivers/systick.c", UART]
+APP, UART, RB = "firmware/app/app.c", "firmware/drivers/uart.c", "firmware/lib/ring_buffer.c"
+COMMON = ["firmware/lib/ring_buffer.c", "firmware/drivers/systick.c", UART]
 SUITES = {
-    "app": ["tests/integration/test_app.c", APP, *COMMON, "firmware/drivers/crc16.c",
-            "firmware/drivers/parser.c", "firmware/drivers/protocol.c",
-            "firmware/drivers/dispatcher.c"],
+    "app": ["tests/integration/test_app.c", APP, *COMMON, "firmware/lib/crc16.c",
+            "firmware/protocol/parser.c", "firmware/protocol/protocol.c",
+            "firmware/protocol/dispatcher.c"],
     "uart": ["tests/unit/test_uart.c", *COMMON],
     "ring_buffer": ["tests/unit/test_ring_buffer.c", RB],
 }
@@ -66,7 +66,7 @@ def run(cc, tree, tmp):
     for name, files in SUITES.items():
         exe = str(Path(tmp) / f"{name}.exe")
         subprocess.run([cc, "-std=c11", "-g", "-O0", "-DUNITY_EXCLUDE_SETJMP_H",
-                        "-Ithird_party/unity/src", "-Ifirmware/include", *files,
+                        "-Ithird_party/unity/src", "-Ifirmware", *files,
                         "third_party/unity/src/unity.c", "-o", exe], cwd=tree, check=True)
         try:
             if subprocess.run([exe], capture_output=True, timeout=30).returncode != 0:

@@ -1,6 +1,6 @@
-#include "uart.h"
+#include "drivers/uart.h"
 
-#include "systick.h"
+#include "drivers/systick.h"
 
 // USART_SR flags
 #define USART_SR_PE (1U << 0U)

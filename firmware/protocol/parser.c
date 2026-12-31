@@ -1,6 +1,6 @@
-#include "parser.h"
+#include "protocol/parser.h"
 
-#include "crc16.h"
+#include "lib/crc16.h"
 
 /*
  * Recovery is reset-and-search: a rejected frame is abandoned and the parser

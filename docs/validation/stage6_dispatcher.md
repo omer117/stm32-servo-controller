@@ -7,8 +7,8 @@ nothing was flashed or run on the board, and the physical system is not validate
 
 | Area | Files |
 |---|---|
-| Command dispatcher, handlers, logical state | `firmware/drivers/dispatcher.c`, `firmware/include/dispatcher.h` |
-| Response serializer, IDs, status codes, packet type | `firmware/drivers/protocol.c`, `firmware/include/protocol.h` |
+| Command dispatcher, handlers, logical state | `firmware/protocol/dispatcher.c`, `firmware/protocol/dispatcher.h` |
+| Response serializer, IDs, status codes, packet type | `firmware/protocol/protocol.c`, `firmware/protocol/protocol.h` |
 | Unit tests | `tests/unit/test_dispatcher.c`, `tests/unit/test_protocol.c` |
 | Software integration test | `tests/integration/test_protocol_path.c` |
 

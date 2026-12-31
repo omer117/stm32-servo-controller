@@ -1,4 +1,4 @@
-#include "app.h"
+#include "app/app.h"
 
 static void read_diagnostics(void *user, DiagnosticCounters *counters) {
     const AppContext *context = (const AppContext *)user;

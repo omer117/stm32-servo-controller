@@ -1,4 +1,4 @@
-#include "ring_buffer.h"
+#include "lib/ring_buffer.h"
 
 void ring_buffer_init(RingBuffer *rb) {
     atomic_init(&rb->dropped_bytes, 0U);

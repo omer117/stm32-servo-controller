@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CPU = ["-mcpu=cortex-m4", "-mthumb"]
 CFLAGS = " ".join(CPU + ["-std=c11", "-Wall", "-Wextra", "-g", "-O0", "-ffreestanding",
-                         "-ffunction-sections", "-fdata-sections", "-I", "firmware/include",
+                         "-ffunction-sections", "-fdata-sections", "-I", "firmware",
                          "-fstack-usage"])
 # 8 words pushed by hardware on exception entry, plus 4 bytes of possible alignment.
 EXCEPTION_FRAME = 32 + 4
@@ -38,7 +38,7 @@ INDIRECT = {
 }
 
 SIZES_C = """
-#include "app.h"
+#include "app/app.h"
 struct slot { uint8_t data; uint32_t timestamp_ms; };
 char AppContext_total[sizeof(AppContext)];
 char RingBuffer_timestamped[sizeof(RingBuffer)];
@@ -73,7 +73,7 @@ def main():
         src, obj = Path(tmp) / "sizes.c", Path(tmp) / "sizes.o"
         src.write_text(SIZES_C)
         run("arm-none-eabi-gcc", *CPU, "-std=c11", "-ffreestanding", "-fno-common",
-            "-Ifirmware/include", "-c", str(src), "-o", str(obj))
+            "-Ifirmware", "-c", str(src), "-o", str(obj))
         print("RAM of types, bytes:")
         for line in run("arm-none-eabi-nm", "-S", str(obj)).splitlines():
             parts = line.split()

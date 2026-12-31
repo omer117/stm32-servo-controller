@@ -1,5 +1,5 @@
-#include "nvic.h"
-#include "stm32f446re.h"
+#include "drivers/nvic.h"
+#include "device/stm32f446re.h"
 
 void nvic_enable_irq(uint8_t irq_number) {
     uint32_t register_index = irq_number / 32U;

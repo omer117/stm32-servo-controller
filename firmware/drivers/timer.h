@@ -1,7 +1,7 @@
 #ifndef TIMER_H
 #define TIMER_H
 
-#include "stm32f446re.h"
+#include "device/stm32f446re.h"
 
 void timer_pwm_init(TIM_TypeDef *timer, uint16_t prescaler, uint16_t period, uint16_t pulse);
 

@@ -1,7 +1,7 @@
 #ifndef DISPATCHER_H
 #define DISPATCHER_H
 
-#include "protocol.h"
+#include "protocol/protocol.h"
 
 #include <stdbool.h>
 #include <stdint.h>

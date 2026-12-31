@@ -23,8 +23,8 @@ args = ap.parse_args()
 
 tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
 library = Path(tmp.name) / ("crc16.dll" if os.name == "nt" else "crc16.so")
-subprocess.run([args.cc, "-std=c11", "-O2", "-shared", "-fPIC", "-Ifirmware/include",
-                "firmware/drivers/crc16.c", "-o", str(library)], cwd=ROOT, check=True)
+subprocess.run([args.cc, "-std=c11", "-O2", "-shared", "-fPIC", "-Ifirmware",
+                "firmware/lib/crc16.c", "-o", str(library)], cwd=ROOT, check=True)
 lib = ctypes.CDLL(str(library))
 lib.crc16_ccitt.restype = ctypes.c_uint16
 lib.crc16_ccitt.argtypes = [ctypes.c_char_p, ctypes.c_size_t]

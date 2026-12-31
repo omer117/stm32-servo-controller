@@ -1,6 +1,6 @@
-#include "dispatcher.h"
-#include "parser.h"
-#include "ring_buffer.h"
+#include "protocol/dispatcher.h"
+#include "protocol/parser.h"
+#include "lib/ring_buffer.h"
 #include "unity.h"
 
 #include <string.h>

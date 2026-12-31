@@ -11,27 +11,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 TESTS = {
-    "ring_buffer": ["firmware/drivers/ring_buffer.c"],
-    "crc16": ["firmware/drivers/crc16.c"],
-    "parser": ["firmware/drivers/parser.c", "firmware/drivers/crc16.c"],
-    "protocol": ["firmware/drivers/protocol.c", "firmware/drivers/crc16.c"],
-    "dispatcher": ["firmware/drivers/dispatcher.c"],
+    "ring_buffer": ["firmware/lib/ring_buffer.c"],
+    "crc16": ["firmware/lib/crc16.c"],
+    "parser": ["firmware/protocol/parser.c", "firmware/lib/crc16.c"],
+    "protocol": ["firmware/protocol/protocol.c", "firmware/lib/crc16.c"],
+    "dispatcher": ["firmware/protocol/dispatcher.c"],
     "systick": ["firmware/drivers/systick.c"],
-    "uart": ["firmware/drivers/uart.c", "firmware/drivers/ring_buffer.c",
+    "uart": ["firmware/drivers/uart.c", "firmware/lib/ring_buffer.c",
              "firmware/drivers/systick.c"],
-    "servo": ["firmware/drivers/servo.c", "firmware/drivers/timer.c"],
+    "servo": ["firmware/services/servo.c", "firmware/drivers/timer.c"],
 }
 # Software integration test, kept in tests/integration.
 INTEGRATION = {
-    "protocol_path": ["firmware/drivers/ring_buffer.c", "firmware/drivers/crc16.c",
-                      "firmware/drivers/parser.c", "firmware/drivers/protocol.c",
-                      "firmware/drivers/dispatcher.c"],
+    "protocol_path": ["firmware/lib/ring_buffer.c", "firmware/lib/crc16.c",
+                      "firmware/protocol/parser.c", "firmware/protocol/protocol.c",
+                      "firmware/protocol/dispatcher.c"],
 }
-INTEGRATION["app"] = ["firmware/src/app.c", "firmware/drivers/uart.c",
+INTEGRATION["app"] = ["firmware/app/app.c", "firmware/drivers/uart.c",
                       "firmware/drivers/systick.c", *INTEGRATION["protocol_path"]]
 FLAGS = ["-std=c11", "-Wall", "-Wextra", "-g", "-O1",
          "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
-         "-Ifirmware/include"]
+         "-Ifirmware"]
 
 
 def main():

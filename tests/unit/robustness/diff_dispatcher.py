@@ -25,9 +25,9 @@ args = ap.parse_args()
 
 tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)  # Windows keeps a loaded DLL open
 library = Path(tmp.name) / ("dispatcher.dll" if os.name == "nt" else "dispatcher.so")
-subprocess.run([args.cc, "-std=c11", "-O2", "-shared", "-fPIC", "-Ifirmware/include",
-                "firmware/drivers/dispatcher.c", "firmware/drivers/protocol.c",
-                "firmware/drivers/crc16.c", "-o", str(library)], cwd=ROOT, check=True)
+subprocess.run([args.cc, "-std=c11", "-O2", "-shared", "-fPIC", "-Ifirmware",
+                "firmware/protocol/dispatcher.c", "firmware/protocol/protocol.c",
+                "firmware/lib/crc16.c", "-o", str(library)], cwd=ROOT, check=True)
 lib = C.CDLL(str(library))
 
 

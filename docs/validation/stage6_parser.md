@@ -7,9 +7,9 @@ Date: 2026-12-29. Branch `ring-buffer`, working tree not committed. Host results
 
 | Area | Files |
 |---|---|
-| CRC-16/CCITT-FALSE, full-buffer and incremental | `firmware/drivers/crc16.c`, `firmware/include/crc16.h` |
-| Packet parser | `firmware/drivers/parser.c`, `firmware/include/parser.h` |
-| Framing constants | `firmware/include/protocol.h` |
+| CRC-16/CCITT-FALSE, full-buffer and incremental | `firmware/lib/crc16.c`, `firmware/lib/crc16.h` |
+| Packet parser | `firmware/protocol/parser.c`, `firmware/protocol/parser.h` |
+| Framing constants | `firmware/protocol/protocol.h` |
 | Unit tests | `tests/unit/test_crc16.c`, `tests/unit/test_parser.c` |
 
 ## Parser

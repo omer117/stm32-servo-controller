@@ -1,4 +1,4 @@
-#include "gpio.h"
+#include "drivers/gpio.h"
 
 void gpio_set_mode(GPIO_TypeDef *port, uint8_t pin, GPIO_Mode mode) {
     if (port == NULL || pin > 15U || (uint32_t)mode > 3U) {
